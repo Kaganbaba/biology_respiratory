@@ -10,7 +10,7 @@ Hazırlayan: Kağan Durak, 10-D.
 - Kitapta tam ATP sayısı verilmiyor. ETS için "ATP'nin büyük kısmı" ifadesini kullan, 32, 34, 36 ya da 38 gibi sayılar yazma. Besinlerin kcal/g değerleri yazılabilir.
 - Sayfa telefonda (400px) ve projeksiyonda (1280px+) düzgün görünsün, açık ve koyu temada okunabilsin.
 - Hareketler `prefers-reduced-motion` ayarında kapansın. Butonlar en az 44px olsun.
-- Sayfadaki "A Grubu · 10-D" ve altındaki "Etkileşimli model: Kağan Durak · Grup: …" yazısı kalsın. Sunum modunda sığmazsa "A Grubu · 10-D · Kağan Durak" yazılır.
+- Sayfadaki "2025-2026 / 10D" ve altındaki "Etkileşimli model: Kağan Durak · Grup: …" yazısı kalsın. Sunum modunda sığmazsa "2025-2026 / 10D · Kağan Durak" yazılır.
 
 ## Konu bilgisi (kitap s. 56–62)
 - Hücresel solunum: besinlerin hücrede parçalanıp ATP elde edilmesi. Nefes alıp vermeyle aynı şey değildir.

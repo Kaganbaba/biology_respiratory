@@ -46,7 +46,7 @@ header p{margin:6px 24px 0 0;color:var(--soft)}
   </div>
   <div class="sag">
     <!-- grup üyelerinin adları yalnızca burada yazılır; sunum modu buradan alır -->
-    <div class="name"><b>A Grubu · 10-D</b><small>Etkileşimli model: Kağan Durak · Grup: [Ad Soyad], [Ad Soyad], [Ad Soyad], [Ad Soyad]</small></div>
+    <div class="name"><b>2025-2026 / 10D</b><small>Etkileşimli model: Kağan Durak · Grup: Mehmet Çınar Turşak, Ege Demir Şen, Ömer Ege Durmuşoğlu, Egemen Işık</small></div>
     <button id="sunumAc" type="button">Sunum modu</button>
   </div>
 </header>
@@ -542,7 +542,7 @@ svg.yemek.mini text.coa{font-size:17px!important}
 #sunNo{font-size:20px}
 .sun #pop{font-size:18px}
 }
-@media(max-width:600px){.sun #pop{width:auto;bottom:92px}}
+@media(max-width:600px){.sun #pop{width:auto;bottom:92px}#sunAd{margin-right:10px}#sunAd b{font-size:15px}}
 </style>
 <div id="secim" role="dialog" aria-modal="true" aria-labelledby="secimB" hidden><div>
   <h2 id="secimB">Sunum modu</h2>
@@ -868,7 +868,7 @@ function tamEkran(){return document.fullscreenElement||document.webkitFullscreen
 function sunAdYaz(){
   const k=al('sunAd');
   k.innerHTML=document.querySelector('.name').innerHTML;
-  if(k.scrollWidth>k.clientWidth)k.innerHTML='<b>A Grubu · 10-D · Kağan Durak</b>';
+  if(k.scrollWidth>k.clientWidth)k.innerHTML='<b>2025-2026 / 10D · Kağan Durak</b>';
 }
 /* yazıyı, kutuya sığan en büyük boya getirir */
 function sigdir(){
