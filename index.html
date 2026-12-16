@@ -32,9 +32,12 @@ input:focus+span{outline:3px solid var(--acc);outline-offset:2px}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;padding-bottom:0}
 header h1{font-size:34px;font-size:clamp(28px,4vw,44px)}
 header p{margin:6px 24px 0 0;color:var(--soft)}
-.sag{display:flex;flex-wrap:wrap;align-items:center}
+.sag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;width:100%}
 #sunumAc{min-height:48px;margin-top:8px;padding:8px 20px;border:0;border-radius:10px;background:#5a3db5;color:#fff;font-weight:800}
-.name{margin:8px 16px 0 0;font-weight:800;font-size:15px;color:var(--soft)}
+.name{flex:1 1 280px;margin:8px 16px 0 0;color:var(--soft);line-height:1.35;overflow-wrap:break-word}
+.name b,.name small{display:block}
+.name b{font-weight:800;font-size:17px;color:var(--ink)}
+.name small{font-size:14px}
 </style>
 <header class="band wrap">
   <div>
@@ -42,7 +45,8 @@ header p{margin:6px 24px 0 0;color:var(--soft)}
     <p>Bir glikoz molekülünün ATP'ye dönüşme yolculuğu. Adımlara tıkla ya da “Oynat”a bas.</p>
   </div>
   <div class="sag">
-    <div class="name">KAĞAN DURAK · 10-D</div>
+    <!-- grup üyelerinin adları yalnızca burada yazılır; sunum modu buradan alır -->
+    <div class="name"><b>A Grubu · 10-D</b><small>Etkileşimli model: Kağan Durak · Grup: [Ad Soyad], [Ad Soyad], [Ad Soyad], [Ad Soyad]</small></div>
     <button id="sunumAc" type="button">Sunum modu</button>
   </div>
 </header>
@@ -475,7 +479,11 @@ svg.yemek.mini text.coa{font-size:17px!important}
 .sun #sunUst,.sun #sunAlt{display:flex;position:fixed;left:0;right:0;z-index:5;align-items:center;justify-content:space-between;padding:0 20px;background:var(--bg)}
 .sun #sunUst{top:0;height:60px;font-weight:800;color:var(--soft)}
 .sun #sunAlt{bottom:0;height:100px;border-top:1px solid var(--line)}
-#sunCik{min-height:48px;padding:6px 20px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:800}
+#sunAd{flex:1 1 0%;margin-right:16px;overflow:hidden;white-space:nowrap;line-height:1.3}
+#sunAd b,#sunAd small{display:block}
+#sunAd b{font-weight:800;color:var(--ink)}
+#sunAd small{font-size:15px;font-weight:600}
+#sunCik{flex:none;min-height:48px;padding:6px 20px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:800}
 #sunAlt button{min-width:240px;min-height:76px;padding:8px 28px;border:0;border-radius:16px;background:#c8452c;color:#fff;font-size:28px;font-weight:800}
 #sunAlt button:disabled{opacity:.3;cursor:default}
 #sunNo{font-size:26px;font-weight:800;white-space:nowrap}
@@ -542,7 +550,7 @@ svg.yemek.mini text.coa{font-size:17px!important}
   <div id="secimL"></div>
   <button type="button" id="sunBasla"></button><button type="button" id="sunVazgec">Vazgeç</button>
 </div></div>
-<div id="sunUst"><span>KAĞAN DURAK · 10-D</span><button type="button" id="sunCik" aria-label="Sunumdan çık">✕ Çık</button></div>
+<div id="sunUst"><div id="sunAd"></div><button type="button" id="sunCik" aria-label="Sunumdan çık">✕ Çık</button></div>
 <div id="sunAlt"><button type="button" id="sunGeri">← Geri</button><span id="sunNo" aria-live="polite"></span><button type="button" id="sunIleri">İleri →</button></div>
 
 <script>
@@ -856,9 +864,16 @@ function secili(){return Array.from(secim.querySelectorAll('input:checked')).map
 function secimYaz(){al('sunBasla').textContent=`Başlat (${9+secili().length} slayt)`}
 function secimKapat(){secim.hidden=true;al('sunumAc').focus()}
 function tamEkran(){return document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement}
+/* sol üstteki grup yazısı: iki satır sığmazsa kısa hâli yazılır */
+function sunAdYaz(){
+  const k=al('sunAd');
+  k.innerHTML=document.querySelector('.name').innerHTML;
+  if(k.scrollWidth>k.clientWidth)k.innerHTML='<b>A Grubu · 10-D · Kağan Durak</b>';
+}
 /* yazıyı, kutuya sığan en büyük boya getirir */
 function sigdir(){
   if(!sunum)return;
+  sunAdYaz();
   const aside=document.querySelector('aside'),el=sunum[slayt]==='k'?kars:aside;
   aside.style.fontSize=kars.style.fontSize='';
   if(window.innerWidth<=860)return;
