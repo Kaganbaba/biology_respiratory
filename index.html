@@ -112,6 +112,24 @@ fieldset input{flex:none;margin:0 10px 0 2px;width:20px;height:20px;accent-color
 .warn.show{display:block}
 .prok{margin:10px 0 0;padding:10px 14px;border-left:5px solid var(--etc);border-radius:8px;background:var(--card);font-weight:700;font-size:16px}
 .prok[hidden]{display:none}
+/* ATP nereye gidiyor? */
+#atpyer{margin-top:20px;padding:16px;border-radius:16px;background:var(--card)}
+#atpyer[hidden]{display:none}
+#atpyer h2{font-size:24px}
+.yerler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:10px;margin-top:12px}
+.yerler button{min-height:104px;padding:10px 6px;border:2px solid var(--acc);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;line-height:1.25;animation:yan .5s backwards}
+.yerler button:nth-child(2){animation-delay:.35s}.yerler button:nth-child(3){animation-delay:.7s}.yerler button:nth-child(4){animation-delay:1.05s}
+@keyframes yan{from{opacity:.15;border-color:var(--line)}}
+.yerler button[aria-pressed=true]{background:var(--okbg);box-shadow:0 0 0 3px var(--acc)}
+.yerler svg{display:block;width:52px;height:52px;margin:0 auto 6px;color:var(--acc)}
+.yerler svg path,.yerler svg circle{stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.yerler svg path{fill:none}.yerler svg g circle,.yerler svg>circle{stroke:none}
+.isi{grid-column:1/-1;display:flex;align-items:center;padding:8px 12px;border-radius:12px;background:var(--badbg);font-size:15px}
+.isi svg{flex:none;width:44px;height:44px;margin:0 14px 0 0;color:var(--bad)}
+.isi b{display:block}
+#yerYazi{margin:12px 0 0;min-height:3.1em;font-weight:700}
+.adp{margin:8px 0 0;font-size:14px;color:var(--soft)}
+@media(max-width:600px){.yerler{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* kahvaltıdan ATP'ye */
 .sc+.sc{margin-top:28px}
 .sc .dip{font-size:14px}
@@ -250,6 +268,18 @@ svg.yemek.mini text.coa{font-size:17px!important}
         <button id="zoom" type="button">Tüm şema</button>
         <button id="reset" type="button" hidden>↺ Normale döndür</button>
       </div>
+      <section id="atpyer" hidden>
+        <h2>ATP nereye gidiyor?</h2>
+        <div class="yerler" id="yerler">
+          <button type="button" data-k="0" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="38" cy="10" r="6" fill="currentColor" stroke="none"/><path d="M35 20l-9 16 11 8-4 15M26 36l-6 11-12 2M34 22l12 9 10-4M32 21l-13 3-5 9"/></svg>Kas faaliyetleri</button>
+          <button type="button" data-k="1" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="12" cy="12" r="6"/><circle cx="32" cy="8" r="6"/><circle cx="52" cy="13" r="6"/></g><path d="M32 20v14M25 28l7 7 7-7M9 51l15-5 15 5 16-5"/><g fill="currentColor" stroke="none"><circle cx="9" cy="51" r="6"/><circle cx="24" cy="46" r="6"/><circle cx="39" cy="51" r="6"/><circle cx="55" cy="46" r="6"/></g></svg>Biyosentez</button>
+          <button type="button" data-k="2" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="22" r="8" fill="currentColor"/><path d="M18 14V4M11 17L4 10M10 24l-8 4M14 30l-5 9M25 27c12 8 14 16 24 22M49 49l11-2M49 49l3 11M49 49l9 7"/><path d="M46 6l-8 13h10l-7 13"/></svg>Sinirsel iletim</button>
+          <button type="button" data-k="3" aria-pressed="false"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M2 28h20M42 28h20M2 36h20M42 36h20M32 10v42M24 44l8 9 8-9"/><g fill="currentColor" stroke="none"><circle cx="14" cy="12" r="4"/><circle cx="8" cy="46" r="4"/><circle cx="18" cy="48" r="4"/><circle cx="12" cy="57" r="4"/><circle cx="48" cy="46" r="4"/><circle cx="57" cy="50" r="4"/><circle cx="50" cy="57" r="4"/></g></svg>Aktif taşıma</button>
+          <div class="isi"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 22c8-8 12 8 20 0s12 8 20 0M4 42c8-8 12 8 20 0s12 8 20 0M46 18l14 14-14 14"/></svg><span><b>Isı</b>Enerjinin bir kısmı ısı olarak çevreye verilir.</span></div>
+        </div>
+        <p id="yerYazi" aria-live="polite"></p>
+        <p class="adp">ATP → ADP + P olurken enerji açığa çıkar.</p>
+      </section>
     </div>
 
     <aside aria-live="polite">
@@ -388,7 +418,7 @@ svg.yemek.mini text.coa{font-size:17px!important}
 #secim button{min-height:52px;margin:12px 8px 0 0;padding:8px 24px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:800}
 #secim #sunBasla{border-color:#5a3db5;background:#5a3db5;color:#fff}
 .sun{overflow:hidden}
-.sun header,.sun .steps,.sun .nav button,.sun .sc,.sun fieldset,.sun #quiz,.sun #sozluk,.sun #kars,.sun.karsta main,.sun #kars tbody tr:last-child,.sun .senaryo .cnt{display:none}
+.sun #atpyer,.sun header,.sun .steps,.sun .nav button,.sun .sc,.sun fieldset,.sun #quiz,.sun #sozluk,.sun #kars,.sun.karsta main,.sun #kars tbody tr:last-child,.sun .senaryo .cnt{display:none}
 .sun #sunUst,.sun #sunAlt{display:flex;position:fixed;left:0;right:0;z-index:5;align-items:center;justify-content:space-between;padding:0 20px;background:var(--bg)}
 .sun #sunUst{top:0;height:60px;font-weight:800;color:var(--soft)}
 .sun #sunAlt{bottom:0;height:100px;border-top:1px solid var(--line)}
@@ -517,6 +547,8 @@ const YE=[
  {t:'Üç besin birlikte',w:'Karbohidrat, protein, yağ',yok:[],g:[['glikoz',0],['gliserol',2],['a3',1],['a2',1],['yag',2],['a4',1]],nh:1,b:'Kitap: s. 65–66, Görsel 1.29',
   d:'<p>Karbon iskeletleri farklı olduğu için her besin solunumun farklı basamağına katılır.</p>'+[['Portakal suyu','Glikoz glikolizden girer.'],['Yumurta','Amino asitler piruvattan, Asetil-CoA\'dan ve Krebs\'ten girer. Önce NH₃ uzaklaştırılır.'],['Tereyağı','Gliserol glikolizin ara basamaklarından, yağ asitleri Asetil-CoA\'dan girer.']].map((x,k)=>'<div class="dikkat" style="--renk:'+RENK[k]+'">'+x[0]+': <span style="font-weight:400">'+x[1]+'</span></div>').join('')+ORTAK}
 ];
+/* ATP'nin kullanıldığı yerler; sıra #yerler içindeki butonlarla aynı */
+const YER=['Yürürken, koşarken ve yüzerken kaslar ATP\'deki enerjiyi kullanır.','Hücre, amino asitlerden protein yapmak gibi küçük moleküllerden büyük moleküller üretirken ATP harcar.','Sinir hücreleri iletim yaparken ATP\'deki enerjiyi kullanır.','Hücre, bazı maddeleri az yoğun ortamdan çok yoğun ortama taşırken ATP harcar.'];
 const ATP={normal:'normal',az:'az',cokaz:'çok az (yalnızca glikolizin net 2 ATP\'si)',yok:'neredeyse hiç'};
 const TAG=[[160,146],[437,202],[620,164],[890,142]],BOX=[[24,124,296,350],[368,184,138,182],[522,146,194,276],[778,122,176,346]];
 const PILE={nadh:[625,440,'var(--nadh)','NADH birikti'],fadh:[625,440,'#e08a2c','FADH₂ birikti'],pir:[250,386,'#7e57c2','piruvat birikti',250,282],glu:[98,376,'#ffd54d','glikoz birikti',98,350],coa:[437,404,'#c8452c','Asetil-CoA birikti']};
@@ -555,6 +587,12 @@ function yemCiz(k){
   p+='<circle r="6" fill="var(--nadh)"><animateMotion dur="2s" repeatCount="indefinite" path="M700 235 C740 180 780 170 808 170"/></circle>';
   yem.innerHTML=h+'<g class="dots">'+p+'</g>'+et;
 }
+const yerler=document.getElementById('yerler');
+function yerSec(k){
+  yerler.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===k));
+  document.getElementById('yerYazi').textContent=k===null?'Bir kutuya tıkla, ATP\'nin orada nasıl kullanıldığını gör.':YER[k];
+}
+yerler.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();yerSec(+b.dataset.k)}});
 function setBesin(k){stop();scen=null;besin=k;whole=false;acc='o2';draw();toStage()}
 function marks(k){
   if(scen===null){bad.innerHTML='';return}
@@ -679,6 +717,7 @@ function draw(){
   besinler.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===besin));
   document.querySelectorAll('input[name=acc]').forEach(r=>r.checked=r.value===acc);
   reset.hidden=adim;
+  document.getElementById('atpyer').hidden=!(adim&&i===5&&!nitrat);yerSec(null);
   document.querySelector('aside').classList.toggle('senaryo',!adim);
   view();
 }
