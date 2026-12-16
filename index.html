@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hücresel solunum modeli</title>
+<meta name="claude:search" content="Hücresel solunumun etkileşimli modeli. Glikoliz, piruvatın oksidasyonu, Krebs döngüsü ve elektron taşıma sistemi adım adım, sitoplazma ve mitokondri çizimi üzerinde canlandırılır. ATP, NADH, FADH₂, CO₂ ve su sayaçları, son elektron alıcısı seçimi ve kısa bir test içerir. Biyoloji dersi için etkileşimli şema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f151c);--ink:light-dark(#17222e,#e8eef4);--soft:light-dark(#55636f,#a9b6c2);--cyto:light-dark(#dcecf8,#15293c);--cytoS:light-dark(#8db7da,#3c6f99);--mito:light-dark(#c8452c,#e0694f);--ims:light-dark(#f2a48c,#7a3526);--mat:light-dark(#fde3c4,#3d2417);--acc:light-dark(#0a7a3d,#4cd38a);--nadh:light-dark(#c2185b,#ff6fa5);--etc:light-dark(#6a4bc4,#a58cff);--line:light-dark(#e3e8ed,#26313c);--card:light-dark(#f5f8fb,#16202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Nunito,sans-serif;line-height:1.1;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dots{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;padding-bottom:0}
+header h1{font-size:clamp(28px,4vw,44px)}
+header p{margin:6px 0 0;color:var(--soft)}
+.name{font-weight:800;font-size:15px;color:var(--soft)}
+</style>
+<header class="band wrap">
+  <div>
+    <h1>Hücresel solunum reaksiyonları</h1>
+    <p>Bir glikoz molekülünün ATP'ye dönüşme yolculuğu. Adımlara tıkla ya da “Oynat”a bas.</p>
+  </div>
+  <div class="name">KAĞAN DURAK · 10-D</div>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+svg#m{width:100%;height:auto;display:block}
+svg text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink)}
+.st{transition:opacity .35s}
+.dim .st{opacity:.28}.dim .st.on{opacity:1}
+.dots{display:none}.on .dots,.all .dots{display:inline}
+.halt .eflow{display:none}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.steps button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px}
+.steps button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.nav button{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--card);color:var(--ink);font-weight:800}
+.nav #play{background:var(--mito);color:#fff}
+aside{background:var(--card);border-radius:16px;padding:20px}
+aside h2{font-size:24px}
+aside .where{display:inline-block;margin:8px 0 4px;padding:2px 10px;border-radius:999px;background:var(--bg);font-weight:800;font-size:14px}
+aside .book{color:var(--soft);font-size:14px;margin-top:8px}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.cnt div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.cnt b{display:block;font-family:Poppins,sans-serif;font-size:24px;line-height:1.1}
+.cnt span{font-size:13px;color:var(--soft);font-weight:700}
+.cnt .atp b{color:var(--acc)}
+fieldset{border:0;margin:16px 0 0;padding:0}
+legend{font-weight:800;font-size:15px;margin-bottom:6px}
+fieldset label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px}
+fieldset input{width:20px;height:20px;accent-color:var(--mito)}
+.warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#fde8e8,#3a1717);font-weight:700;font-size:15px;display:none}
+.warn.show{display:block}
+</style>
+<main class="band wrap" style="padding-top:12px">
+  <div class="stage">
+    <div>
+      <svg id="m" viewBox="0 0 1000 560" role="img" aria-label="Sitoplazma ve mitokondri üzerinde hücresel solunum evreleri">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker>
+          <marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--nadh)"/></marker>
+          <path id="p1" d="M118 280 C170 280 175 225 225 222"/>
+          <path id="p1b" d="M118 280 C170 280 175 335 225 338"/>
+          <path id="p2" d="M262 230 C330 230 360 280 405 280"/>
+          <path id="p3" d="M470 280 C500 280 512 280 528 280"/>
+          <path id="p4" d="M816 150 L816 210 L816 270 L816 330 L840 392"/>
+        </defs>
+
+        <!-- cytoplasm -->
+        <rect x="0" y="0" width="1000" height="560" rx="22" fill="var(--cyto)"/>
+        <text x="28" y="44" style="font-size:22px;fill:var(--cytoS)">SİTOPLAZMA</text>
+
+        <!-- mitochondrion -->
+        <ellipse cx="655" cy="290" rx="330" ry="238" fill="var(--ims)" stroke="var(--mito)" stroke-width="10"/>
+        <path d="M360 290 C360 150 470 78 620 76 C660 76 700 79 720 82 L720 160 C720 178 750 178 750 160 L750 88 C772 94 790 99 800 104 L800 300 C800 318 832 318 832 300 L832 125 C900 175 950 230 950 290 C950 350 900 405 832 455 L832 330 C832 312 800 312 800 330 L800 476 C790 481 772 487 750 492 L750 420 C750 402 720 402 720 420 L720 500 C690 504 655 506 620 506 C470 504 360 430 360 290Z" fill="var(--mat)" stroke="var(--mito)" stroke-width="5"/>
+        <text x="655" y="40" text-anchor="middle" style="font-size:22px;fill:var(--mito)">MİTOKONDRİ</text>
+        <text x="420" y="160" style="font-size:16px;fill:var(--soft)">matriks</text>
+        <text x="935" y="545" text-anchor="end" style="font-size:16px;fill:var(--soft)">krista (iç zar kıvrımı)</text>
+        <path d="M830 520 L820 470" stroke="var(--soft)" stroke-width="2"/>
+
+        <!-- 1 glycolysis -->
+        <g class="st" id="s1">
+          <polygon points="70,255 98,240 126,255 126,285 98,300 70,285" fill="#ffd54d" stroke="#b78900" stroke-width="3"/>
+          <text x="98" y="276" text-anchor="middle" style="font-size:14px;fill:#3b2a00">6C</text>
+          <text x="98" y="328" text-anchor="middle" style="font-size:16px">Glikoz</text>
+          <use href="#p1" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
+          <use href="#p1b" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
+          <g fill="#7e57c2"><circle cx="240" cy="210" r="9"/><circle cx="258" cy="222" r="9"/><circle cx="240" cy="234" r="9"/><circle cx="240" cy="326" r="9"/><circle cx="258" cy="338" r="9"/><circle cx="240" cy="350" r="9"/></g>
+          <text x="250" y="384" text-anchor="middle" style="font-size:16px">2 piruvat (3C)</text>
+          <text x="160" y="176" text-anchor="middle" style="font-size:18px">1. Glikoliz</text>
+          <text x="160" y="440" text-anchor="middle" style="font-size:15px;fill:var(--acc)">net 2 ATP</text>
+          <text x="160" y="462" text-anchor="middle" style="font-size:15px;fill:var(--nadh)">2 NADH</text>
+          <g class="dots"><circle r="6" fill="#ffd54d"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle><circle r="6" fill="#ffd54d"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1b"/></animateMotion></circle></g>
+        </g>
+
+        <!-- 2 pyruvate oxidation -->
+        <g class="st" id="s2">
+          <use href="#p2" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
+          <circle cx="437" cy="280" r="30" fill="#fff4e6" stroke="var(--mito)" stroke-width="3"/>
+          <text x="437" y="276" text-anchor="middle" style="font-size:13px;fill:#5a2a12">Asetil</text>
+          <text x="437" y="292" text-anchor="middle" style="font-size:13px;fill:#5a2a12">CoA</text>
+          <text x="437" y="232" text-anchor="middle" style="font-size:16px">2. Oksidasyon</text>
+          <text x="437" y="336" text-anchor="middle" style="font-size:14px">2 CO₂ ↑</text>
+          <text x="437" y="356" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">2 NADH</text>
+          <g class="dots"><circle r="6" fill="#7e57c2"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle></g>
+        </g>
+
+        <!-- 3 krebs -->
+        <g class="st" id="s3">
+          <use href="#p3" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
+          <circle id="kc" cx="620" cy="285" r="78" fill="none" stroke="#e08a2c" stroke-width="10" stroke-dasharray="40 14"/>
+          <text x="620" y="280" text-anchor="middle" style="font-size:18px">3. Krebs</text>
+          <text x="620" y="302" text-anchor="middle" style="font-size:15px">döngüsü</text>
+          <text x="620" y="190" text-anchor="middle" style="font-size:14px">6C → 5C → 4C</text>
+          <text x="620" y="392" text-anchor="middle" style="font-size:14px">4 CO₂ ↑ · <tspan style="fill:var(--acc)">2 ATP</tspan></text>
+          <text x="620" y="412" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">6 NADH · 2 FADH₂</text>
+          <g class="dots"><circle r="7" fill="#e08a2c"><animateMotion dur="3s" repeatCount="indefinite" path="M620 207 a78 78 0 1 1 -0.1 0"/></circle></g>
+        </g>
+
+        <!-- 4 ETS -->
+        <g class="st" id="s4">
+          <path d="M470 300 C520 470 760 470 812 340" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ahp)"/>
+          <path d="M700 235 C740 180 780 170 808 170" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ahp)"/>
+          <path d="M160 470 C230 540 420 545 520 470" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7"/>
+          <text x="330" y="552" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">NADH ve FADH₂ elektronları ETS'ye taşır</text>
+          <g fill="var(--etc)"><rect x="802" y="140" width="28" height="34" rx="9"/><rect x="802" y="196" width="28" height="34" rx="9"/><rect x="802" y="252" width="28" height="34" rx="9"/></g>
+          <text x="880" y="176" style="font-size:18px">4. ETS</text>
+          <text x="880" y="198" style="font-size:13px;fill:var(--soft)">taşıyıcılar</text>
+          <circle cx="868" cy="408" r="22" fill="#4fa3e0"/><text x="868" y="414" text-anchor="middle" id="acc" style="font-size:15px;fill:#fff">O₂</text>
+          <text x="868" y="458" text-anchor="middle" id="prod" style="font-size:15px">→ H₂O</text>
+          <text x="890" y="300" style="font-size:15px;fill:var(--acc)" id="etsAtp">çok ATP</text>
+          <g class="dots eflow"><circle r="6" fill="var(--etc)"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle><circle r="6" fill="var(--etc)"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle></g>
+        </g>
+      </svg>
+
+      <ol class="steps" id="steps"></ol>
+      <div class="nav">
+        <button id="prev" type="button">← Önceki</button>
+        <button id="next" type="button">Sonraki →</button>
+        <button id="play" type="button">▶ Oynat</button>
+      </div>
+    </div>
+
+    <aside aria-live="polite">
+      <h2 id="t"></h2>
+      <div class="where" id="w"></div>
+      <p id="d" style="margin:8px 0 0"></p>
+      <div class="book" id="b"></div>
+      <div class="cnt" id="c"></div>
+      <fieldset>
+        <legend>ETS'de son elektron alıcısı</legend>
+        <label><input type="radio" name="acc" id="accO2" value="o2" checked> <span>O₂ (oksijenli solunum)</span></label>
+        <label><input type="radio" name="acc" id="accNO3" value="no3"> <span>NO₃⁻ (oksijensiz solunum, bazı bakteriler)</span></label>
+        <label><input type="radio" name="acc" id="accNone" value="none"> <span>Hiçbiri (oksijen yok)</span></label>
+      </fieldset>
+      <div class="warn" id="warn"></div>
+    </aside>
+  </div>
+</main>
+
+<style>
+#quiz{border-top:1px solid var(--line)}
+#quiz h2{font-size:clamp(24px,3vw,32px)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.q{background:var(--card);border-radius:16px;padding:16px}
+.q p{margin:0 0 10px;font-weight:800}
+.q button{display:block;width:100%;text-align:left;min-height:44px;margin-top:8px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.q button.ok{border-color:var(--acc);background:light-dark(#e3f6ea,#123322)}
+.q button.no{border-color:#d33;background:light-dark(#fde8e8,#3a1717)}
+.q .fb{margin-top:8px;font-size:15px;color:var(--soft);min-height:1.5em}
+#score{font-weight:800;margin-top:12px}
+</style>
+<section id="quiz" class="band wrap">
+  <h2>Kendini dene</h2>
+  <div class="qs" id="qs"></div>
+  <div id="score"></div>
+</section>
+
+<script>
+{
+const S=[
+ {n:'Genel bakış',t:'Hücresel solunum',w:'Sitoplazma + mitokondri',d:'Hücre, glikozdaki enerjiyi kullanabileceği ATP\'ye çevirir. Oksijenli solunumda glikoz; glikoliz, piruvatın oksidasyonu, Krebs döngüsü ve ETS basamaklarından geçerek CO₂ ve suya kadar parçalanır. Denklem: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP + ısı',b:'Kitap: s. 58, Görsel 1.23',c:[0,0,0,0,0]},
+ {n:'1. Glikoliz',t:'Glikoliz',w:'Sitoplazma',d:'6 karbonlu glikoz ikiye bölünür, 3 karbonlu 2 piruvat oluşur. Başlamak için 2 ATP harcanır, sonra 4 ATP üretilir: net 2 ATP. Kopan elektronları NAD⁺ alır, 2 NADH oluşur. Oksijen gerekmez.',b:'Kitap: s. 59, Görsel 1.24',c:[2,2,0,0,0]},
+ {n:'2. Oksidasyon',t:'Piruvatın oksidasyonu',w:'Mitokondri',d:'Piruvat mitokondriye girer. Her piruvattan 1 karbon CO₂ olarak atılır ve 1 NADH oluşur. Geriye 2 karbonlu Asetil-CoA kalır; bu, Krebs döngüsünün giriş biletidir.',b:'Kitap: s. 59, Görsel 1.25',c:[2,4,0,2,0]},
+ {n:'3. Krebs',t:'Krebs döngüsü',w:'Mitokondri matriksi',d:'Asetil-CoA (2C), bekleyen 4C\'lu molekülle birleşip 6C\'lu molekül olur. Karbonlar koptukça CO₂ çıkar: 6C → 5C → 4C. 4C\'lu molekül yeni Asetil-CoA\'yı beklemek için başa döner. 1 glikoz için 2 tur: 4 CO₂, 6 NADH, 2 FADH₂, 2 ATP.',b:'Kitap: s. 60, Görsel 1.26',c:[4,10,2,6,0]},
+ {n:'4. ETS',t:'Elektron taşıma sistemi',w:'Kristalar (iç zar)',d:'NADH ve FADH₂ elektronlarını zardaki taşıyıcılara bırakır ve boş NAD⁺, FAD olarak geri döner. Elektronlar taşıyıcıdan taşıyıcıya geçerken açığa çıkan enerjiyle ATP\'nin büyük kısmı üretilir, bir kısmı ısı olur. En sonda elektronları oksijen alır, H⁺ ile birleşip su oluşur.',b:'Kitap: s. 61, Görsel 1.27',c:['çok',0,0,6,6]},
+ {n:'Sonuç',t:'Sonuç: ATP üretildi',w:'Tüm hücre',d:'Glikoz tamamen parçalandı. Karbonları CO₂ olarak atıldı, soluduğumuz oksijen suya dönüştü. ATP\'nin az bir kısmı glikoliz ve Krebs\'te, büyük kısmı ETS\'de üretildi.',b:'Kitap: s. 62, Kontrol Noktası',c:['çok',0,0,6,6]}
+];
+const L=['ATP','NADH','FADH₂','CO₂','H₂O'];
+const svg=document.getElementById('m'),stepsEl=document.getElementById('steps'),warn=document.getElementById('warn');
+let i=0,timer=null,acc='o2';
+stepsEl.innerHTML=S.map((s,k)=>`<li><button type="button" data-k="${k}">${s.n}</button></li>`).join('');
+function draw(){
+  const s=S[i];
+  document.getElementById('t').textContent=s.t;
+  document.getElementById('w').textContent=s.w;
+  document.getElementById('d').textContent=s.d;
+  document.getElementById('b').textContent=s.b;
+  let c=s.c.slice(),msg='';
+  if(i>=4&&acc!=='o2'){
+    if(acc==='none'){c=[4,10,2,6,0];msg='Oksijen yok: son taşıyıcı elektronunu verecek kimse bulamaz, zincir tıkanır. ETS durur, ATP üretimi neredeyse biter. NADH boşalamadığı için Krebs de durur.'}
+    else{c=['az',0,0,6,0];msg='Oksijensiz solunum: elektronları O₂ yerine nitrat (NO₃⁻) alır. ETS yine çalışır ama oksijenli solunumdan daha az ATP üretilir, su oluşmaz. Bazı bakteri ve arkelerde görülür. Fermantasyondan farkı: ETS kullanılır.'}
+  }
+  document.getElementById('c').innerHTML=c.map((v,k)=>`<div class="${k?'':'atp'}"><b>${v}</b><span>${L[k]}</span></div>`).join('');
+  warn.textContent=msg;warn.classList.toggle('show',!!msg);
+  svg.classList.toggle('dim',i>0&&i<5);
+  svg.classList.toggle('all',i===5);
+  svg.classList.toggle('halt',acc==='none');
+  svg.querySelectorAll('.st').forEach(g=>g.classList.toggle('on',g.id==='s'+i));
+  const a=document.getElementById('acc'),p=document.getElementById('prod'),e=document.getElementById('etsAtp');
+  a.textContent=acc==='no3'?'NO₃⁻':'O₂';
+  p.textContent=acc==='o2'?'→ H₂O':acc==='no3'?'su oluşmaz':'✕ zincir durdu';
+  e.textContent=acc==='o2'?'çok ATP':acc==='no3'?'daha az ATP':'ATP yok';
+  stepsEl.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i?'step':'false'));
+}
+function go(k){i=Math.max(0,Math.min(S.length-1,k));draw()}
+function stop(){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶ Oynat'}
+stepsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.k)}});
+document.getElementById('prev').addEventListener('click',()=>{stop();go(i-1)});
+document.getElementById('next').addEventListener('click',()=>{stop();go(i+1)});
+document.getElementById('play').addEventListener('click',()=>{
+  if(timer){stop();return}
+  if(i===S.length-1)go(0);
+  document.getElementById('play').textContent='❚❚ Durdur';
+  timer=setInterval(()=>{if(i>=S.length-1){stop();return}go(i+1)},4500);
+});
+document.querySelectorAll('input[name=acc]').forEach(r=>r.addEventListener('change',()=>{acc=r.value;if(i<4)go(4);else draw()}));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,button'))return;if(e.key==='ArrowRight'){stop();go(i+1)}if(e.key==='ArrowLeft'){stop();go(i-1)}});
+draw();
+
+const Q=[
+ {q:'Glikoliz hücrenin neresinde gerçekleşir?',o:['Sitoplazma','Mitokondri matriksi','Krista'],a:0,f:'Glikoliz sitoplazmada olur ve oksijen gerektirmez.'},
+ {q:'Bir glikoz için Krebs döngüsü kaç kez döner?',o:['1','2','6'],a:1,f:'Glikozdan 2 piruvat, onlardan 2 Asetil-CoA oluşur; her biri için döngü bir tur döner.'},
+ {q:'Oksijenli solunumda son elektron alıcısı hangisidir?',o:['CO₂','NADH','O₂'],a:2,f:'Oksijen elektronları ve H⁺ iyonlarını alır, su oluşur.'},
+ {q:'ATP\'nin büyük kısmı hangi evrede üretilir?',o:['Glikoliz','Krebs döngüsü','ETS'],a:2,f:'Glikoliz ve Krebs az ATP yapar; büyük kısım ETS\'de üretilir.'},
+ {q:'Oksijensiz solunumu fermantasyondan ayıran özellik nedir?',o:['ETS kullanılır','Glikoliz yoktur','Daha çok ATP üretir'],a:0,f:'Oksijensiz solunumda ETS vardır, elektronları O₂ yerine nitrat ya da sülfat gibi maddeler alır.'},
+ {q:'Nefesle verdiğimiz CO₂\'deki karbon nereden gelir?',o:['Soluduğumuz oksijenden','Glikozdan','Sudan'],a:1,f:'Karbonlar glikozdan gelir; oksidasyon ve Krebs\'te CO₂ olarak atılır.'}
+];
+const qs=document.getElementById('qs');let right=0,done=0;
+qs.innerHTML=Q.map((x,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${x.q}</p>${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}<div class="fb"></div></div>`).join('');
+qs.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const box=b.closest('.q');if(box.dataset.done)return;
+  const x=Q[+box.dataset.q],j=+b.dataset.j;box.dataset.done=1;done++;
+  box.querySelectorAll('button')[x.a].classList.add('ok');
+  if(j===x.a)right++;else b.classList.add('no');
+  box.querySelector('.fb').textContent=(j===x.a?'Doğru! ':'Yanlış. ')+x.f;
+  document.getElementById('score').textContent=`Puan: ${right} / ${done}`+(done===Q.length?(right===Q.length?' · Hepsi doğru!':' · Yanlışlarını tekrar gözden geçir.'):'');
+});
+}
+</script>
+</body>
+</html>
