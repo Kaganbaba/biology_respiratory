@@ -60,6 +60,7 @@ Hazırlayan: Kağan Durak, 10-D.
 ## Enerji-metabolizma ilişkisi (kitap 1.10, s. 73–75)
 - Besinler sindirildikten sonra kan yoluyla hücrelere taşınır. Hücresel solunumla açığa çıkan enerji ATP sentezinde kullanılır, bu sırada CO₂ ve su çıkar.
 - ATP'nin fosfat bağları hidrolizle koparılınca enerji serbest kalır ve şunlarda kullanılır: kas faaliyetleri, biyosentez tepkimeleri, sinirsel iletim, aktif taşıma. Enerjinin bir kısmı ısı olarak çevreye verilir.
+- ATP (sözlük tanımı): Hücrenin enerji için kullandığı, enerji taşıyan molekül. Fosfat bağı koparılınca (ATP → ADP + P) enerji açığa çıkar.
 - ATP → ADP + P olurken enerji açığa çıkar (ADP ve fosfat s. 19–20'de, fosfat bağlarının hidrolizi s. 75'te geçer).
 - Diğer enerji gerektiren olaylar (s. 73): büyüme-gelişme, üreme, yıpranan doku ve organların onarımı, organların çalışması, vücut ısısının korunması.
 - Tablo 1.4 (1 gramın enerji değeri): karbohidrat 4,0 kcal/g, yağ 9,0 kcal/g, protein 4,0 kcal/g. Karbohidrat hızlı enerji kaynağıdır; yağ uzun süreli enerji deposudur; protein gerektiğinde enerji verici olarak kullanılır.
@@ -135,3 +136,9 @@ Senaryo notları sayfada yalnızca ilgili senaryonun altında, küçük ve ayrı
 - Biyosentez: Hücre, amino asitlerden protein yapmak gibi küçük moleküllerden büyük moleküller üretirken ATP harcar.
 - Sinirsel iletim: Sinir hücreleri iletim yaparken ATP'deki enerjiyi kullanır.
 - Aktif taşıma: Hücre, bazı maddeleri az yoğun ortamdan çok yoğun ortama taşırken ATP harcar.
+
+"ATP nereye gidiyor?" bölümündeki sinirsel iletim çizimi:
+- Sinir hücresinden gelen uyarı kasa ulaşınca kas kasılır; iki olayda da ATP kullanılır.
+- Motor nöron, uyarıyı kasa taşır (11. sınıf).
+- Nöron çeşidi adı olarak yalnızca "motor nöron" yazılabilir; başka nöron çeşidi adı yazma.
+- Dört çizim de sade ve şematik kalsın; aktin, miyozin, sodyum-potasyum pompası, sinaps ayrıntısı gibi ek terim yazma.
