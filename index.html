@@ -206,7 +206,9 @@ svg.yemek.mini text.coa{font-size:17px!important}
 /* kitapta olmayan ek bilgiler: modelden ayrı duran not kutusu */
 .ek{margin-top:16px;padding:10px 14px;border:2px dashed var(--soft);border-radius:10px;font-size:15px;line-height:1.45;color:var(--soft)}
 .ek b{color:var(--ink)}
-.ek[hidden]{display:none}
+.ek[hidden],.sun #karsNot{display:none}
+#karsNot p{margin:6px 0}
+#karsNot small{font-size:13px}
 /* terim sözlüğü */
 .term{cursor:pointer;padding:6px 0;border-radius:4px;text-decoration:underline;text-decoration:underline dotted;text-underline-offset:3px}
 .mat .term{display:inline;margin:0;padding:6px 0;border:0;background:none}
@@ -415,6 +417,11 @@ svg.yemek.mini text.coa{font-size:17px!important}
       <tr><th scope="row">Şema</th><td><button type="button" data-acc="o2">Şemada göster</button></td><td><button type="button" data-acc="no3">Şemada göster</button></td></tr>
     </tbody>
   </table>
+  <div class="ek" id="karsNot">
+    <b>Dikkat: Oksijensiz yaşamak ≠ oksijensiz solunum</b>
+    <p>Oksijensiz ortamda yaşayan her canlı oksijensiz solunum yapmaz. Örneğin tetanoz bakterisi (<i>Clostridium tetani</i>) oksijensiz ortamda yaşar ama enerjisini ETS kullanmadan fermantasyonla elde eder. Derin ve kapalı yaralarda (ör. paslı çivi batması) oksijen az olduğu için çoğalabilir. Oksijensiz solunumu fermantasyondan ayıran şey ETS'nin kullanılmasıdır.</p>
+    <small>Ek bilgi (kitapta yok). Fermantasyon: kitap 1.9</small>
+  </div>
 </section>
 
 <style>
@@ -924,7 +931,8 @@ const Q=[
  {q:'Gliserol solunuma hangi basamaktan katılır?',o:['Glikolizin ara basamakları','Krebs döngüsü','ETS'],a:0,f:'Gliserol 3 karbonludur ve glikolizin ara basamaklarından girer.'},
  {q:'3 karbonlu amino asitler hangi basamaktan katılır?',o:['Asetil-CoA','Krebs döngüsü','Piruvat'],a:2,f:'Amino grubu uzaklaştırıldıktan sonra 3C\'lu amino asitler piruvattan girer. 2C\'lu olanlar Asetil-CoA\'dan girer.'},
  {q:'Hangi besinin yıkımında azotlu atık oluşur?',o:['Karbohidrat','Protein','Yağ'],a:1,f:'Amino asitlerin amino grubu (NH₃) uzaklaştırılır, bu yüzden azotlu atık oluşur.'},
- {q:'1 gramı en çok enerji veren besin grubu hangisidir?',o:['Karbohidrat','Protein','Yağ'],a:2,f:'Yağ 9 kcal/g, karbohidrat ve protein 4 kcal/g enerji verir.'}
+ {q:'1 gramı en çok enerji veren besin grubu hangisidir?',o:['Karbohidrat','Protein','Yağ'],a:2,f:'Yağ 9 kcal/g, karbohidrat ve protein 4 kcal/g enerji verir.'},
+ {q:'Tetanoz bakterisi oksijensiz ortamda yaşar ama ETS kullanmaz. Bu bakteri enerjiyi nasıl elde eder?',o:['Oksijenli solunum','Oksijensiz solunum','Fermantasyon'],a:2,f:'ETS kullanılmadığı için bu oksijensiz solunum değil, fermantasyondur.'}
 ];
 const qs=document.getElementById('qs');let right=0,done=0;
 qs.innerHTML=Q.map((x,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${x.q}</p>${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}<div class="fb"></div></div>`).join('');

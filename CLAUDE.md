@@ -131,6 +131,12 @@ Senaryo notları sayfada yalnızca ilgili senaryonun altında, küçük ve ayrı
 - "Sıcaklık" senaryosu: Ek bilgi (11. sınıf): Tiroit hormonu hücrelerde metabolizma hızını ayarlar. Fazlasında solunum hızlanır, daha çok ısı açığa çıkar; azlığında yavaşlar.
 - "Oksijen yok" senaryosu (örnek): Boğulma veya uzun süre nefes tutma gibi durumlarda hücrelere yeterli oksijen gitmez.
 
+Karşılaştırma bölümünün altındaki not (yalnızca sayfada durur, sunum slaytında gösterilmez):
+- Dikkat: Oksijensiz yaşamak ≠ oksijensiz solunum. Oksijensiz ortamda yaşayan her canlı oksijensiz solunum yapmaz.
+- Örneğin tetanoz bakterisi (Clostridium tetani) oksijensiz ortamda yaşar ama enerjisini ETS kullanmadan fermantasyonla elde eder.
+- Derin ve kapalı yaralarda (ör. paslı çivi batması) oksijen az olduğu için çoğalabilir.
+- Oksijensiz solunumu fermantasyondan ayıran şey ETS'nin kullanılmasıdır. Fermantasyon: kitap 1.9.
+
 "ATP nereye gidiyor?" bölümündeki açıklama cümleleri:
 - Kas faaliyetleri: Yürürken, koşarken ve yüzerken kaslar ATP'deki enerjiyi kullanır.
 - Biyosentez: Hücre, amino asitlerden protein yapmak gibi küçük moleküllerden büyük moleküller üretirken ATP harcar.
