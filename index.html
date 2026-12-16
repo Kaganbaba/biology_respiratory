@@ -46,7 +46,7 @@ header p{margin:6px 24px 0 0;color:var(--soft)}
   </div>
   <div class="sag">
     <!-- grup üyelerinin adları yalnızca burada yazılır; sunum modu buradan alır -->
-    <div class="name"><b>2025-2026 / 10D</b><small>Etkileşimli model: Kağan Durak · Grup: Mehmet Çınar Turşak, Ege Demir Şen, Ömer Ege Durmuşoğlu, Egemen Işık</small></div>
+    <div class="name"><b>2026-2027 / 10D</b><small>Etkileşimli model: Kağan Durak · Grup: Mehmet Çınar Turşak, Ege Demir Şen, Ömer Ege Durmuşoğlu, Egemen Işık</small></div>
     <button id="sunumAc" type="button">Sunum modu</button>
   </div>
 </header>
@@ -464,6 +464,12 @@ svg.yemek.mini text.coa{font-size:17px!important}
 </section>
 
 <style>
+footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--soft)}
+.sun footer{display:none}
+</style>
+<footer class="band">© 2026 Kağan Durak · Tüm hakları saklıdır.<br>Aralık 2026'da oluşturuldu.</footer>
+
+<style>
 /* sunum modu */
 #secim{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;overflow:auto;padding:16px;background:rgba(0,0,0,.6)}
 #secim[hidden],#sunUst,#sunAlt{display:none}
@@ -868,7 +874,7 @@ function tamEkran(){return document.fullscreenElement||document.webkitFullscreen
 function sunAdYaz(){
   const k=al('sunAd');
   k.innerHTML=document.querySelector('.name').innerHTML;
-  if(k.scrollWidth>k.clientWidth)k.innerHTML='<b>2025-2026 / 10D · Kağan Durak</b>';
+  if(k.scrollWidth>k.clientWidth)k.innerHTML='<b>2026-2027 / 10D · Kağan Durak</b>';
 }
 /* yazıyı, kutuya sığan en büyük boya getirir */
 function sigdir(){
