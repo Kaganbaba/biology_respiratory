@@ -6,8 +6,8 @@ Hazırlayan: Kağan Durak, 10-D.
 ## Kurallar
 - Tek dosya: `index.html`. HTML, CSS ve JS aynı dosyada kalsın; build aracı, framework veya npm paketi ekleme.
 - Bütün metinler Türkçe olsun ve 10. sınıf seviyesine uygun, sade bir dille yazılsın.
-- Bilimsel içerik yalnızca aşağıdaki "Konu bilgisi", "Senaryolar" ve "Ek bilgi (kitapta yok)" bölümlerine dayansın. Burada yazmayan bir bilgiyi ekleme. Emin olmadığın bir şey olursa sor.
-- Kitapta tam ATP sayısı verilmiyor. ETS için "ATP'nin büyük kısmı" ifadesini kullan, 32, 34, 36 ya da 38 gibi sayılar yazma.
+- Bilimsel içerik yalnızca aşağıdaki "Konu bilgisi", "Besinlerin solunuma katılması", "Enerji-metabolizma ilişkisi", "Sindirim bağlantısı", "Senaryolar" ve "Ek bilgi (kitapta yok)" bölümlerine dayansın. Burada yazmayan bir bilgiyi ekleme. Emin olmadığın bir şey olursa sor.
+- Kitapta tam ATP sayısı verilmiyor. ETS için "ATP'nin büyük kısmı" ifadesini kullan, 32, 34, 36 ya da 38 gibi sayılar yazma. Besinlerin kcal/g değerleri yazılabilir.
 - Sayfa telefonda (400px) ve projeksiyonda (1280px+) düzgün görünsün, açık ve koyu temada okunabilsin.
 - Hareketler `prefers-reduced-motion` ayarında kapansın. Butonlar en az 44px olsun.
 - Sayfadaki "KAĞAN DURAK · 10-D" yazısı kalsın.
@@ -47,6 +47,29 @@ Hazırlayan: Kağan Durak, 10-D.
 - Bazı bakteri ve arkelerde görülür. Bu canlılar bataklık, dip çamuru, derin toprak ve bağırsak gibi oksijeni az ortamlarda yaşar.
 - ETS kullanılır; fermantasyondan farkı budur.
 - Oksijenli solunumdan daha az ATP üretilir.
+
+## Besinlerin solunuma katılması (kitap 1.8, s. 63–66)
+- Enerji üç temel besin grubundan sağlanır: karbohidrat, yağ, protein.
+- Kitaptaki kahvaltı örneği (Görsel 1.28): portakal suyu = karbohidrat, yumurta = protein, tereyağı = yağ.
+- Karbon iskeletleri farklı olduğu için her besin solunumun farklı basamağına katılır (Görsel 1.29).
+- Karbohidrat → glikoz: glikolizden girer → piruvat → Asetil-CoA → Krebs → ETS.
+- Yağ → yağ asitleri + gliserol. Yağ asitleri Asetil-CoA'ya dönüşüp Krebs'e girer. Gliserol (3C) glikolizin ara basamaklarından girer.
+- Protein → amino asitler. Önce amino grubu uzaklaştırılır (NH₃). 2C'lu amino asitler Asetil-CoA'dan, 3C'lu amino asitler piruvattan, 4 ve daha fazla karbonlu amino asitler Krebs döngüsünden girer.
+- Oksijenli koşulda üçünden de ortak olarak CO₂, H₂O, ATP ve ısı çıkar. Amino asit yıkımında ek olarak azotlu atık oluşur.
+
+## Enerji-metabolizma ilişkisi (kitap 1.10, s. 73–75)
+- Besinler sindirildikten sonra kan yoluyla hücrelere taşınır. Hücresel solunumla açığa çıkan enerji ATP sentezinde kullanılır, bu sırada CO₂ ve su çıkar.
+- ATP'nin fosfat bağları hidrolizle koparılınca enerji serbest kalır ve şunlarda kullanılır: kas faaliyetleri, biyosentez tepkimeleri, sinirsel iletim, aktif taşıma. Enerjinin bir kısmı ısı olarak çevreye verilir.
+- ATP → ADP + P olurken enerji açığa çıkar (ADP ve fosfat s. 19–20'de, fosfat bağlarının hidrolizi s. 75'te geçer).
+- Diğer enerji gerektiren olaylar (s. 73): büyüme-gelişme, üreme, yıpranan doku ve organların onarımı, organların çalışması, vücut ısısının korunması.
+- Tablo 1.4 (1 gramın enerji değeri): karbohidrat 4,0 kcal/g, yağ 9,0 kcal/g, protein 4,0 kcal/g. Karbohidrat hızlı enerji kaynağıdır; yağ uzun süreli enerji deposudur; protein gerektiğinde enerji verici olarak kullanılır.
+- Yağlar bol C-H bağı içerir; karbohidratlara göre daha fazla oksijen kullanarak 2 kat daha fazla ATP üretir.
+- Sindirim ve solunum katabolik (yıkım) tepkimelerdir.
+
+## Sindirim bağlantısı (kitap 1.6, tek satırlık özetler)
+- Karbohidrat: kimyasal sindirimi ağızda başlar, ince bağırsakta biter → glikoz.
+- Protein: midede başlar, ince bağırsakta biter → amino asit.
+- Yağ: ince bağırsakta başlar ve biter; safra (enzim değil) yağı damlacıklara ayırır, enzimler yağ asidi + gliserole ayırır.
 
 ## Senaryolar ("Bir şey bozulursa ne olur?")
 Her senaryoda şunlar gösterilsin: hangi evre etkilenir, hangisi durur, hangisi devam eder, ATP üretimi ne kadar azalır (düzeyler aşağıdaki tabloda), neyin biriktiği ve neyin bittiği.
@@ -102,7 +125,13 @@ ATP çubuğunun düzeyleri: normal / az / çok az / neredeyse hiç.
 | 8 | Glikoz yok | ✕ | ✕ | ✕ | ✕ | neredeyse hiç | – | glikoz |
 
 ## Ek bilgi (kitapta yok)
-Sayfada yalnızca ilgili senaryonun altında, küçük ve ayrı bir not kutusunda gösterilir; ana modelin parçası gibi durmaz.
+Senaryo notları sayfada yalnızca ilgili senaryonun altında, küçük ve ayrı bir not kutusunda gösterilir; ana modelin parçası gibi durmaz.
 - "Glikoz yok" senaryosu: Ek bilgi (11. sınıf): İnsülin hormonu glikozun hücreye girmesini sağlar. İnsülin yetersizse (diyabet) kanda glikoz bol olsa bile hücreye giremez; hücre için durum bu senaryoya benzer.
 - "Sıcaklık" senaryosu: Ek bilgi (11. sınıf): Tiroit hormonu hücrelerde metabolizma hızını ayarlar. Fazlasında solunum hızlanır, daha çok ısı açığa çıkar; azlığında yavaşlar.
 - "Oksijen yok" senaryosu (örnek): Boğulma veya uzun süre nefes tutma gibi durumlarda hücrelere yeterli oksijen gitmez.
+
+"ATP nereye gidiyor?" bölümündeki açıklama cümleleri:
+- Kas faaliyetleri: Yürürken, koşarken ve yüzerken kaslar ATP'deki enerjiyi kullanır.
+- Biyosentez: Hücre, amino asitlerden protein yapmak gibi küçük moleküllerden büyük moleküller üretirken ATP harcar.
+- Sinirsel iletim: Sinir hücreleri iletim yaparken ATP'deki enerjiyi kullanır.
+- Aktif taşıma: Hücre, bazı maddeleri az yoğun ortamdan çok yoğun ortama taşırken ATP harcar.
