@@ -138,7 +138,8 @@ fieldset input{flex:none;margin:0 10px 0 2px;width:20px;height:20px;accent-color
 #besinler svg{flex:none;width:44px;height:44px;margin-right:10px}
 #besinler b{display:block;font-size:16px}
 #besinler span{font-size:14px}
-.yemek .out,.yemek .st .dots{display:none}
+.yemek .out,.yemek .st .dots,.yemek .nyol{display:none}
+.yemek .glb{transform:translate(0,-16px)}
 .yemek #s4 .dots,.yemek #yem .dots{display:inline}
 .yemek .st.yok{opacity:.28}
 .yemek.y1 .iki,.yemek.y2 .iki,.yemek.y3 .iki{display:none}
@@ -208,7 +209,7 @@ svg.yemek.mini text.coa{font-size:17px!important}
           <use href="#p1b" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
           <g fill="#7e57c2"><circle cx="240" cy="210" r="9"/><circle cx="258" cy="222" r="9"/><circle cx="240" cy="234" r="9"/><circle cx="240" cy="326" r="9"/><circle cx="258" cy="338" r="9"/><circle cx="240" cy="350" r="9"/></g>
           <text class="iki" x="250" y="384" text-anchor="middle" style="font-size:16px">2 piruvat (3C)</text>
-          <text class="big" x="160" y="176" text-anchor="middle" style="font-size:18px">1. Glikoliz</text>
+          <text class="big glb" x="160" y="176" text-anchor="middle" style="font-size:18px">1. Glikoliz</text>
           <text class="out" x="160" y="440" text-anchor="middle" style="font-size:15px;fill:var(--acc)">net 2 ATP</text>
           <text class="out" x="160" y="462" text-anchor="middle" style="font-size:15px;fill:var(--nadh)">2 NADH</text>
           <g class="dots"><circle r="6" fill="#ffd54d"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle><circle r="6" fill="#ffd54d"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1b"/></animateMotion></circle></g>
@@ -242,7 +243,7 @@ svg.yemek.mini text.coa{font-size:17px!important}
         <g class="st" id="s4">
           <path d="M470 300 C520 470 760 470 812 340" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ahp)"/>
           <path d="M700 235 C740 180 780 170 808 170" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ahp)"/>
-          <path d="M160 470 C230 540 420 545 520 470" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7"/>
+          <path class="nyol" d="M160 470 C230 540 420 545 520 470" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7"/>
           <text class="out" x="330" y="552" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">NADH ve FADH₂ elektronları ETS'ye taşır</text>
           <g fill="var(--etc)"><rect class="etc" x="802" y="140" width="28" height="34" rx="9"/><rect class="etc" x="802" y="196" width="28" height="34" rx="9"/><rect class="etc" x="802" y="252" width="28" height="34" rx="9"/></g>
           <text class="big" x="880" y="176" style="font-size:18px">4. ETS</text>
@@ -418,7 +419,7 @@ svg.yemek.mini text.coa{font-size:17px!important}
 #secim button{min-height:52px;margin:12px 8px 0 0;padding:8px 24px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:800}
 #secim #sunBasla{border-color:#5a3db5;background:#5a3db5;color:#fff}
 .sun{overflow:hidden}
-.sun #atpyer,.sun header,.sun .steps,.sun .nav button,.sun .sc,.sun fieldset,.sun #quiz,.sun #sozluk,.sun #kars,.sun.karsta main,.sun #kars tbody tr:last-child,.sun .senaryo .cnt{display:none}
+.sun #atpyer,.sun.atpde svg#m,.sun.atpde #zoom,.sun header,.sun .steps,.sun .nav button,.sun .sc,.sun fieldset,.sun #quiz,.sun #sozluk,.sun #kars,.sun.karsta main,.sun #kars tbody tr:last-child,.sun .senaryo .cnt{display:none}
 .sun #sunUst,.sun #sunAlt{display:flex;position:fixed;left:0;right:0;z-index:5;align-items:center;justify-content:space-between;padding:0 20px;background:var(--bg)}
 .sun #sunUst{top:0;height:60px;font-weight:800;color:var(--soft)}
 .sun #sunAlt{bottom:0;height:100px;border-top:1px solid var(--line)}
@@ -453,6 +454,24 @@ svg.yemek.mini text.coa{font-size:17px!important}
 .sun #kars tbody th{font-size:.85em}
 .sun #kars thead th,.sun #kars td b{font-size:1.1em}
 }
+.sun.atpde #atpyer{display:block;margin:0}
+.sun.atpde #atpyer h2{display:none}
+@media(min-width:861px){
+.sun.atpde .yerler{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:14px}
+.sun.atpde .yerler button{min-height:20vh;font-size:1.7vw}
+.sun.atpde .yerler svg{width:11vh;height:11vh}
+.sun.atpde .isi{font-size:1.4vw}
+.sun.atpde .isi svg{width:7vh;height:7vh}
+.sun.atpde #yerYazi{font-size:1.6vw;line-height:1.35;min-height:2.7em}
+.sun.atpde .adp{font-size:1.2vw}
+.sun.besinde svg#m{max-height:calc(100vh - 300px)}
+.sun.besinde #besinler button{min-height:84px}
+.sun.besinde #besinler b{font-size:1.2vw}
+.sun.besinde #besinler span{font-size:1.1vw}
+.sun.besinde #besinler svg{width:3.4vw;height:3.4vw}
+.sun .yol li{padding-left:1em}
+.sun .yol li::before{top:.35em}
+}
 @media(max-width:860px){
 .sun aside{font-size:19px}
 .sun #sunAlt{height:84px;padding:0 10px}
@@ -465,7 +484,7 @@ svg.yemek.mini text.coa{font-size:17px!important}
 </style>
 <div id="secim" role="dialog" aria-modal="true" aria-labelledby="secimB" hidden><div>
   <h2 id="secimB">Sunum modu</h2>
-  <p>6 adım ve karşılaştırma her zaman gösterilir. Hangi senaryolar da gösterilsin?</p>
+  <p>6 adım, ATP'nin kullanımı, kahvaltı ve karşılaştırma her zaman gösterilir. Hangi senaryolar da gösterilsin?</p>
   <div id="secimL"></div>
   <button type="button" id="sunBasla"></button><button type="button" id="sunVazgec">Vazgeç</button>
 </div></div>
@@ -549,6 +568,8 @@ const YE=[
 ];
 /* ATP'nin kullanıldığı yerler; sıra #yerler içindeki butonlarla aynı */
 const YER=['Yürürken, koşarken ve yüzerken kaslar ATP\'deki enerjiyi kullanır.','Hücre, amino asitlerden protein yapmak gibi küçük moleküllerden büyük moleküller üretirken ATP harcar.','Sinir hücreleri iletim yaparken ATP\'deki enerjiyi kullanır.','Hücre, bazı maddeleri az yoğun ortamdan çok yoğun ortama taşırken ATP harcar.'];
+/* sunumdaki "ATP nereye gidiyor?" slaytının sağ paneli */
+const ATPS={t:'ATP nereye gidiyor?',w:'Tüm hücre',b:'Kitap: s. 73–75',c:BOS,d:'Hücresel solunumla açığa çıkan enerji ATP sentezinde kullanılır. ATP\'nin fosfat bağları hidrolizle koparılınca bu enerji serbest kalır ve yaşamsal olaylarda kullanılır. Bir kısmı ısı olarak çevreye verilir.<div class="mat"><b>Enerji gerektiren diğer olaylar:</b> <span>büyüme-gelişme</span><span>üreme</span><span>doku ve organların onarımı</span><span>organların çalışması</span><span>vücut ısısının korunması</span></div>'};
 const ATP={normal:'normal',az:'az',cokaz:'çok az (yalnızca glikolizin net 2 ATP\'si)',yok:'neredeyse hiç'};
 const TAG=[[160,146],[437,202],[620,164],[890,142]],BOX=[[24,124,296,350],[368,184,138,182],[522,146,194,276],[778,122,176,346]];
 const PILE={nadh:[625,440,'var(--nadh)','NADH birikti'],fadh:[625,440,'#e08a2c','FADH₂ birikti'],pir:[250,386,'#7e57c2','piruvat birikti',250,282],glu:[98,376,'#ffd54d','glikoz birikti',98,350],coa:[437,404,'#c8452c','Asetil-CoA birikti']};
@@ -559,7 +580,7 @@ const VS=['0 0 1000 560','0 110 560 380','180 100 560 380','340 110 560 380','44
 const L=['ATP','NADH','FADH₂','CO₂','H₂O'];
 const svg=document.getElementById('m'),yem=document.getElementById('yem'),besinler=document.getElementById('besinler'),stepsEl=document.getElementById('steps'),warn=document.getElementById('warn'),bad=document.getElementById('bad'),cards=document.getElementById('cards'),zoom=document.getElementById('zoom'),reset=document.getElementById('reset'),meter=document.getElementById('meter');
 const phone=matchMedia('(max-width:600px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-let i=0,timer=null,acc='o2',scen=null,besin=null,whole=false,sunum=null,slayt=0;
+let i=0,timer=null,acc='o2',scen=null,besin=null,whole=false,sunum=null,slayt=0,atpS=false;
 cards.innerHTML=SC.map((s,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${k+1}. ${s.n}</button>`).join('');
 svg.querySelectorAll('animateMotion').forEach(a=>a.dataset.dur=parseFloat(a.getAttribute('dur')));
 function tag(x,y,txt,col,k){const w=txt.length*8.6+20;return `<g class="tag" transform="translate(${x} ${y}) scale(${k})"><rect x="${-w/2}" y="-13" width="${w}" height="26" rx="13" fill="${col}"/><text class="tagt" y="5">${txt}</text></g>`}
@@ -593,7 +614,7 @@ function yerSec(k){
   document.getElementById('yerYazi').textContent=k===null?'Bir kutuya tıkla, ATP\'nin orada nasıl kullanıldığını gör.':YER[k];
 }
 yerler.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();yerSec(+b.dataset.k)}});
-function setBesin(k){stop();scen=null;besin=k;whole=false;acc='o2';draw();toStage()}
+function setBesin(k){stop();scen=null;besin=k;whole=false;acc='o2';draw();toStage();sigdir()}
 function marks(k){
   if(scen===null){bad.innerHTML='';return}
   const s=SC[scen],up=k>1?14:0;let h='';
@@ -683,14 +704,14 @@ function toStage(){
 stepsEl.innerHTML=S.map((s,k)=>`<li><button type="button" data-k="${k}">${s.n}</button></li>`).join('');
 function draw(){
   const bozuk=scen!==null,yk=besin!==null,adim=!bozuk&&!yk,nitrat=adim&&acc==='no3'&&i>=4;
-  const s=bozuk?Object.assign({},SC[scen],{t:SC[scen].n,w:`Senaryo ${scen+1} / ${SC.length}`,b:''}):yk?Object.assign({c:BOS},YE[besin]):nitrat?NO3[i]:S[i];
+  const s=bozuk?Object.assign({},SC[scen],{t:SC[scen].n,w:`Senaryo ${scen+1} / ${SC.length}`,b:''}):yk?Object.assign({c:BOS},YE[besin]):nitrat?NO3[i]:atpS?ATPS:S[i];
   const chips=(t,l)=>l.length?`<div class="mat"><b>${t}:</b> ${l.map(x=>`<span>${x}</span>`).join('')}</div>`:'';
   document.getElementById('t').textContent=s.t;
   document.getElementById('w').textContent=s.w;
   document.getElementById('d').innerHTML=bozuk?`<h3>Ne oldu?</h3><p>${s.a}</p><h3>Neden?</h3><p>${s.y}</p><h3>Sonuç</h3><p>${s.r}</p>${chips('Biriken',s.up)}${chips('Biten / azalan',s.down)}${s.k?`<div class="mat">${s.k}</div>`:''}`:s.d;
   document.getElementById('b').textContent=s.b;
   const msg=nitrat?'Bu, oksijensiz solunumdur. Fermantasyondan farkı: ETS kullanılır.':'';
-  level(bozuk?s.atp:nitrat?'az':adim&&i>=4?'normal':null);
+  level(bozuk?s.atp:nitrat?'az':adim&&i>=4&&!atpS?'normal':null);
   document.getElementById('c').innerHTML=s.c.map((v,k)=>v===null?'':`<div class="${k?'':'atp'}"><b${typeof v==='string'?' class="tx"':''}>${v}</b><span>${L[k]}</span></div>`).join('');
   const ek=document.getElementById('ek');
   ek.hidden=!s.ek;ek.innerHTML=s.ek?`<b>${s.ek[0]}:</b> ${s.ek[1]}`:'';
@@ -760,7 +781,7 @@ const al=id=>document.getElementById(id),secim=al('secim'),kok=document.document
 const ILK=[0,1,3];
 al('secimL').innerHTML=SC.map((s,k)=>`<label><input type="checkbox" value="${k}"${ILK.indexOf(k)>=0?' checked':''}><span>${s.n}</span></label>`).join('');
 function secili(){return Array.from(secim.querySelectorAll('input:checked')).map(x=>+x.value)}
-function secimYaz(){al('sunBasla').textContent=`Başlat (${7+secili().length} slayt)`}
+function secimYaz(){al('sunBasla').textContent=`Başlat (${9+secili().length} slayt)`}
 function secimKapat(){secim.hidden=true;al('sunumAc').focus()}
 function tamEkran(){return document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement}
 /* yazıyı, kutuya sığan en büyük boya getirir */
@@ -775,8 +796,13 @@ function git(n){
   if(n<0||n>=sunum.length)return;
   slayt=n;const s=sunum[n];
   document.body.classList.toggle('karsta',s==='k');
+  document.body.classList.toggle('atpde',s==='a');
+  document.body.classList.toggle('besinde',s==='b');
+  atpS=s==='a';besinYeri(s==='b');
   acc='o2';
   if(s==='k')closePop();
+  else if(s==='a')go(5);
+  else if(s==='b')setBesin(3);
   else if(s<6)go(s);
   else{setScen(s-6);whole=!phone.matches;view()}
   al('sunNo').textContent=`${n+1} / ${sunum.length}`;
@@ -786,16 +812,22 @@ function git(n){
 }
 function sunumBasla(){
   stop();closePop();
-  sunum=[0,1,2,3,4,5].concat(secili().map(k=>k+6),'k');
+  sunum=[0,1,2,3,4,5,'a','b'].concat(secili().map(k=>k+6),'k');
   secim.hidden=true;document.body.classList.add('sun');
   const fs=kok.requestFullscreen||kok.webkitRequestFullscreen||kok.mozRequestFullScreen;
   /* tam ekran açılamazsa sunum sayfayı kaplayarak sürer */
   if(fs)try{const p=fs.call(kok);if(p&&p.catch)p.catch(()=>{})}catch(e){}
   git(0);al('sunIleri').focus();
 }
+/* kahvaltı slaytında besin kartları şemanın altına taşınır, sonra yerine döner */
+const besinEv=besinler.parentNode,besinSon=besinler.nextSibling;
+function besinYeri(sunumda){
+  if(sunumda)document.querySelector('.stage>div').appendChild(besinler);
+  else besinEv.insertBefore(besinler,besinSon);
+}
 function sunumBitir(){
   if(!sunum)return;
-  sunum=null;closePop();document.body.classList.remove('sun','karsta');sigdirSil();
+  sunum=null;atpS=false;besinYeri(false);closePop();document.body.classList.remove('sun','karsta','atpde','besinde');sigdirSil();
   if(tamEkran()){const c=document.exitFullscreen||document.webkitExitFullscreen||document.mozCancelFullScreen;if(c)c.call(document)}
   whole=false;draw();window.scrollTo(0,0);al('sunumAc').focus();
 }
@@ -823,7 +855,11 @@ const Q=[
  {q:'Piruvat mitokondriye giremezse nerede birikir?',o:['Matrikste','Kristalarda','Sitoplazmada'],a:2,f:'Piruvat sitoplazmada, glikolizle oluşur. Mitokondriye giremezse orada birikir.'},
  {q:'Krebs döngüsünde 4C\'lu molekül yeniden oluşmazsa hangi madde birikir?',o:['Asetil-CoA','FADH₂','Glikoz'],a:0,f:'Asetil-CoA birleşecek 4C\'lu molekül bulamaz, döngü durur ve Asetil-CoA birikir.'},
  {q:'Ortamda oksijen varken ETS\'deki bir taşıyıcı bozulursa ne olur?',o:['Hiçbir şey değişmez','Su oluşmaz, ATP üretimi düşer','Glikoliz durur'],a:1,f:'Elektronlar bozuk taşıyıcıda takılır ve oksijene ulaşamaz. Sonuç oksijensizliğe benzer.'},
- {q:'Kristalar hasar görürse hangi evre etkilenmez?',o:['ETS','Krebs döngüsü','Glikoliz'],a:2,f:'Glikoliz sitoplazmada olur. Kristalardaki ETS azalınca oksidasyon ve Krebs de yavaşlar.'}
+ {q:'Kristalar hasar görürse hangi evre etkilenmez?',o:['ETS','Krebs döngüsü','Glikoliz'],a:2,f:'Glikoliz sitoplazmada olur. Kristalardaki ETS azalınca oksidasyon ve Krebs de yavaşlar.'},
+ {q:'Gliserol solunuma hangi basamaktan katılır?',o:['Glikolizin ara basamakları','Krebs döngüsü','ETS'],a:0,f:'Gliserol 3 karbonludur ve glikolizin ara basamaklarından girer.'},
+ {q:'3 karbonlu amino asitler hangi basamaktan katılır?',o:['Asetil-CoA','Krebs döngüsü','Piruvat'],a:2,f:'Amino grubu uzaklaştırıldıktan sonra 3C\'lu amino asitler piruvattan girer. 2C\'lu olanlar Asetil-CoA\'dan girer.'},
+ {q:'Hangi besinin yıkımında azotlu atık oluşur?',o:['Karbohidrat','Protein','Yağ'],a:1,f:'Amino asitlerin amino grubu (NH₃) uzaklaştırılır, bu yüzden azotlu atık oluşur.'},
+ {q:'1 gramı en çok enerji veren besin grubu hangisidir?',o:['Karbohidrat','Protein','Yağ'],a:2,f:'Yağ 9 kcal/g, karbohidrat ve protein 4 kcal/g enerji verir.'}
 ];
 const qs=document.getElementById('qs');let right=0,done=0;
 qs.innerHTML=Q.map((x,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${x.q}</p>${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}<div class="fb"></div></div>`).join('');
