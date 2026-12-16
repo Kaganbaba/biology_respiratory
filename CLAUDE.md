@@ -6,7 +6,7 @@ Hazırlayan: Kağan Durak, 10-D.
 ## Kurallar
 - Tek dosya: `index.html`. HTML, CSS ve JS aynı dosyada kalsın; build aracı, framework veya npm paketi ekleme.
 - Bütün metinler Türkçe olsun ve 10. sınıf seviyesine uygun, sade bir dille yazılsın.
-- Bilimsel içerik yalnızca aşağıdaki "Konu bilgisi" ve "Senaryolar" bölümlerine dayansın. Burada yazmayan bir bilgiyi ekleme. Emin olmadığın bir şey olursa sor.
+- Bilimsel içerik yalnızca aşağıdaki "Konu bilgisi", "Senaryolar" ve "Ek bilgi (kitapta yok)" bölümlerine dayansın. Burada yazmayan bir bilgiyi ekleme. Emin olmadığın bir şey olursa sor.
 - Kitapta tam ATP sayısı verilmiyor. ETS için "ATP'nin büyük kısmı" ifadesini kullan, 32, 34, 36 ya da 38 gibi sayılar yazma.
 - Sayfa telefonda (400px) ve projeksiyonda (1280px+) düzgün görünsün, açık ve koyu temada okunabilsin.
 - Hareketler `prefers-reduced-motion` ayarında kapansın. Butonlar en az 44px olsun.
@@ -16,6 +16,7 @@ Hazırlayan: Kağan Durak, 10-D.
 - Hücresel solunum: besinlerin hücrede parçalanıp ATP elde edilmesi. Nefes alıp vermeyle aynı şey değildir.
 - Denklem: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP + ısı
 - Oksijenli solunum bazı prokaryotlarda ve tüm ökaryotlarda görülür. Ökaryotlarda sitoplazmada başlar, mitokondride biter.
+- Prokaryotlarda (bakteri ve arkeler) mitokondri yoktur; oksijenli ve oksijensiz solunumda ETS hücre zarının iç yüzeyindedir (kitap s. 60).
 - Mitokondri: dış zar, iç zar, krista (iç zarın kıvrımları), matriks (iç sıvı).
 
 1. **Glikoliz** (sitoplazma, oksijen gerekmez; Görsel 1.24, s. 59)
@@ -48,18 +49,22 @@ Hazırlayan: Kağan Durak, 10-D.
 - Oksijenli solunumdan daha az ATP üretilir.
 
 ## Senaryolar ("Bir şey bozulursa ne olur?")
-Her senaryoda şunlar gösterilsin: hangi evre etkilenir, hangisi durur, hangisi devam eder, ATP üretimi ne kadar azalır (çok / az / neredeyse hiç), neyin biriktiği ve neyin bittiği.
+Her senaryoda şunlar gösterilsin: hangi evre etkilenir, hangisi durur, hangisi devam eder, ATP üretimi ne kadar azalır (düzeyler aşağıdaki tabloda), neyin biriktiği ve neyin bittiği.
 
 1. **Oksijen yok**
    - ETS'nin sonunda elektronları alacak madde kalmaz, zincir tıkanır ve ATP üretimi büyük ölçüde durur.
    - NADH boşalamaz, NAD⁺ tükenir. Bu yüzden piruvatın oksidasyonu ve Krebs döngüsü de durur.
    - Hücreye yalnızca glikolizin az ATP'si kalır.
+   - Glikolizin sürmesi için gereken NAD⁺ fermantasyonla yenilenir.
 2. **ETS'de bir taşıyıcı bozuk**
    - Elektronlar bozuk taşıyıcıda takılır, ondan sonraki taşıyıcılara geçemez. Sonuç oksijensizliğe benzer.
    - Ortamda oksijen olsa bile su oluşmaz ve ATP üretimi düşer.
 3. **NAD⁺ yetersiz**
    - Elektronları taşıyacak "boş kamyonet" kalmaz.
    - Glikoliz, oksidasyon ve Krebs yavaşlar, ETS'ye az elektron gider ve ATP azalır.
+   - Biriken: işlenemeyen glikoz ve piruvat (yakıt var ama elektronları taşıyacak NAD⁺ yok).
+   - Azalan: NADH, CO₂ ve ATP.
+   - FAD sadece Krebs'te kullanıldığı ve Krebs de yavaşladığı için FADH₂ de azalır.
    - Ek bilgi: NAD⁺ B3 vitamininden yapılır.
 4. **Krebs döngüsünde 4C'lu molekül yeniden oluşamıyor**
    - Yeni gelen Asetil-CoA birleşecek molekül bulamaz ve döngü durur. Asetil-CoA birikir.
@@ -71,8 +76,33 @@ Her senaryoda şunlar gösterilsin: hangi evre etkilenir, hangisi durur, hangisi
 6. **Kristalar az veya hasarlı**
    - ETS taşıyıcılarının bulunduğu yüzey azalır, ATP üretimi düşer.
    - Glikoliz etkilenmez.
+   - Piruvatın oksidasyonu ve Krebs başta çalışır, ama ETS az olduğu için NADH ve FADH₂ yeterince boşalamaz; NAD⁺ ve FAD azalır, bu yüzden oksidasyon ve Krebs de yavaşlar.
+   - Biriken: NADH ve FADH₂. Azalan: NAD⁺, FAD, ATP.
 7. **Sıcaklık çok yüksek veya çok düşük**
    - Enzimler iyi çalışamaz ve bütün evreler yavaşlar.
+   - Belirli bir madde birikmez; bütün evreler birlikte yavaşlar ve ATP azalır.
+   - Kitaptaki ifade: olaylar enzimlerle yürüdüğü için hücresel solunum sıcaklıktan etkilenir. Daha fazla ayrıntı ekleme.
 8. **Glikoz yok**
    - Glikoliz başlayamaz ve zincirin hiçbir basamağına yakıt gitmez.
    - Not: Hücreler yağ ve proteinleri de solunumda kullanabilir; bu konu 1.8'de (s. 63) işleniyor. Ayrıntıya girme, sadece bu notu göster.
+
+### Senaryo tablosu
+✓ sürer, ↓ yavaşlar, ✕ durur. "–" olan yerde sayfada o bilgi gösterilmez.
+ATP çubuğunun düzeyleri: normal / az / çok az / neredeyse hiç.
+
+| # | Senaryo | Glikoliz | Oksidasyon | Krebs | ETS | ATP çubuğu | Biriken | Biten / azalan |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Oksijen yok | ✓ | ✕ | ✕ | ✕ | çok az (yalnızca glikolizin net 2 ATP'si) | NADH | NAD⁺, O₂ |
+| 2 | ETS'de bir taşıyıcı bozuk | ✓ | ✕ | ✕ | ✕ | çok az (yalnızca glikolizin net 2 ATP'si) | NADH | NAD⁺ |
+| 3 | NAD⁺ yetersiz | ↓ | ↓ | ↓ | ↓ | az | glikoz, piruvat | NAD⁺, NADH, FADH₂, CO₂, ATP |
+| 4 | 4C'lu molekül oluşamıyor | ✓ | – | ✕ | ↓ | az | Asetil-CoA | 4C'lu molekül, CO₂, NADH, FADH₂, ATP |
+| 5 | Piruvat mitokondriye giremiyor | ✓ | ✕ | ✕ | ✕ | çok az (yalnızca glikolizin net 2 ATP'si) | piruvat | – |
+| 6 | Kristalar az veya hasarlı | ✓ | ↓ | ↓ | ↓ | az | NADH, FADH₂ | NAD⁺, FAD, ATP |
+| 7 | Sıcaklık çok yüksek veya çok düşük | ↓ | ↓ | ↓ | ↓ | az | belirli bir madde birikmez | ATP |
+| 8 | Glikoz yok | ✕ | ✕ | ✕ | ✕ | neredeyse hiç | – | glikoz |
+
+## Ek bilgi (kitapta yok)
+Sayfada yalnızca ilgili senaryonun altında, küçük ve ayrı bir not kutusunda gösterilir; ana modelin parçası gibi durmaz.
+- "Glikoz yok" senaryosu: Ek bilgi (11. sınıf): İnsülin hormonu glikozun hücreye girmesini sağlar. İnsülin yetersizse (diyabet) kanda glikoz bol olsa bile hücreye giremez; hücre için durum bu senaryoya benzer.
+- "Sıcaklık" senaryosu: Ek bilgi (11. sınıf): Tiroit hormonu hücrelerde metabolizma hızını ayarlar. Fazlasında solunum hızlanır, daha çok ısı açığa çıkar; azlığında yavaşlar.
+- "Oksijen yok" senaryosu (örnek): Boğulma veya uzun süre nefes tutma gibi durumlarda hücrelere yeterli oksijen gitmez.

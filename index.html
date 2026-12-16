@@ -6,67 +6,127 @@
 <title>Hücresel solunum modeli</title>
 <meta name="claude:search" content="Hücresel solunumun etkileşimli modeli. Glikoliz, piruvatın oksidasyonu, Krebs döngüsü ve elektron taşıma sistemi adım adım, sitoplazma ve mitokondri çizimi üzerinde canlandırılır. ATP, NADH, FADH₂, CO₂ ve su sayaçları, son elektron alıcısı seçimi ve kısa bir test içerir. Biyoloji dersi için etkileşimli şema.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f151c);--ink:light-dark(#17222e,#e8eef4);--soft:light-dark(#55636f,#a9b6c2);--cyto:light-dark(#dcecf8,#15293c);--cytoS:light-dark(#8db7da,#3c6f99);--mito:light-dark(#c8452c,#e0694f);--ims:light-dark(#f2a48c,#7a3526);--mat:light-dark(#fde3c4,#3d2417);--acc:light-dark(#0a7a3d,#4cd38a);--nadh:light-dark(#c2185b,#ff6fa5);--etc:light-dark(#6a4bc4,#a58cff);--line:light-dark(#e3e8ed,#26313c);--card:light-dark(#f5f8fb,#16202a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Eski tarayıcılar (akıllı tahta) için: renkler düz değişken, clamp()/max() öncesinde sabit yedek değer, flex içinde gap yerine margin. */
+:root{color-scheme:light;--bg:#ffffff;--ink:#17222e;--soft:#55636f;--cyto:#dcecf8;--cytoS:#8db7da;--mito:#c8452c;--ims:#f2a48c;--mat:#fde3c4;--acc:#0a7a3d;--nadh:#c2185b;--etc:#6a4bc4;--line:#e3e8ed;--card:#f5f8fb;--bad:#c62828;--badbg:#fde8e8;--okbg:#e3f6ea;--low:#d4511e;
+ --yazi:"Segoe UI","Noto Sans","Open Sans",Ubuntu,"Liberation Sans",Arial,"DejaVu Sans",sans-serif}
+@media (prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#0f151c;--ink:#e8eef4;--soft:#a9b6c2;--cyto:#15293c;--cytoS:#3c6f99;--mito:#e0694f;--ims:#7a3526;--mat:#3d2417;--acc:#4cd38a;--nadh:#ff6fa5;--etc:#a58cff;--line:#26313c;--card:#16202a;--bad:#ff7b72;--badbg:#3a1717;--okbg:#123322;--low:#ff8a5c}
+}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Poppins,Nunito,sans-serif;line-height:1.1;margin:0}
-.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,var(--yazi);overflow-x:hidden}
+h1,h2,h3{font-family:Poppins,var(--yazi);line-height:1.1;margin:0}
+.band{padding:28px 16px;padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dots{display:none}}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input:focus+span{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dots{display:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between;padding-bottom:0}
-header h1{font-size:clamp(28px,4vw,44px)}
-header p{margin:6px 0 0;color:var(--soft)}
-.name{font-weight:800;font-size:15px;color:var(--soft)}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;padding-bottom:0}
+header h1{font-size:34px;font-size:clamp(28px,4vw,44px)}
+header p{margin:6px 24px 0 0;color:var(--soft)}
+.sag{display:flex;flex-wrap:wrap;align-items:center}
+#sunumAc{min-height:48px;margin-top:8px;padding:8px 20px;border:0;border-radius:10px;background:#5a3db5;color:#fff;font-weight:800}
+.name{margin:8px 16px 0 0;font-weight:800;font-size:15px;color:var(--soft)}
 </style>
 <header class="band wrap">
   <div>
     <h1>Hücresel solunum reaksiyonları</h1>
     <p>Bir glikoz molekülünün ATP'ye dönüşme yolculuğu. Adımlara tıkla ya da “Oynat”a bas.</p>
   </div>
-  <div class="name">KAĞAN DURAK · 10-D</div>
+  <div class="sag">
+    <div class="name">KAĞAN DURAK · 10-D</div>
+    <button id="sunumAc" type="button">Sunum modu</button>
+  </div>
 </header>
 
 <style>
-.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-gap:24px;align-items:start;scroll-margin-top:8px}
+.stage>aside{grid-column:2;grid-row:1/3}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.stage>aside{grid-column:auto;grid-row:auto}}
 svg#m{width:100%;height:auto;display:block}
-svg text{font-family:Nunito,sans-serif;font-weight:800;fill:var(--ink)}
+svg text{font-family:Nunito,var(--yazi);font-weight:800;fill:var(--ink)}
 .st{transition:opacity .35s}
 .dim .st{opacity:.28}.dim .st.on{opacity:1}
 .dots{display:none}.on .dots,.all .dots{display:inline}
-.halt .eflow{display:none}
-.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.st.stop{opacity:.6}#prod,#etsAtp{paint-order:stroke;stroke:var(--mat);stroke-width:5px;stroke-linejoin:round}.all .st.stop .dots,.st.slow .out,.st.stop .out{display:none}
+#bad rect.src{fill:none;stroke:var(--bad);stroke-width:5;stroke-dasharray:14 8}
+#bad .x{stroke:var(--bad);stroke-width:9;stroke-linecap:round}
+#bad .tag rect{stroke:#fff;stroke-width:1.5}#bad .tag text{fill:#fff;font-size:15px;text-anchor:middle}
+#bad .pile circle{stroke:#fff;stroke-width:2;animation:pop .4s backwards}
+@keyframes pop{from{opacity:0}}
+.etc.lost{opacity:.2}
+svg.mini text:not(.big):not(.tagt){display:none}svg.mini text.big{font-size:30px!important}
+.steps{display:flex;flex-wrap:wrap;margin:6px -8px 0 0;padding:0;list-style:none}
+.steps li{margin:8px 8px 0 0}
 .steps button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:15px}
 .steps button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.nav{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.nav button{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--card);color:var(--ink);font-weight:800}
+.nav{display:flex;margin:2px -8px 0 0;flex-wrap:wrap}
+.nav button{margin:8px 8px 0 0;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--card);color:var(--ink);font-weight:800}
 .nav #play{background:var(--mito);color:#fff}
+.nav #reset{background:#c62828;color:#fff}
+.nav [hidden]{display:none}
+#zoom{display:none}
+@media(max-width:600px){#zoom:not([hidden]){display:block}}
+.sc h2{font-size:26px;font-size:clamp(22px,2.6vw,28px)}
+.sc p{margin:6px 0 0;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));grid-gap:10px;margin-top:12px}
+@media(min-width:861px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cards button{min-height:64px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;line-height:1.3;text-align:left}
+.cards button[aria-pressed=true]{border-color:var(--bad);background:var(--badbg)}
+#d h3{font-size:16px;margin:12px 0 2px;color:var(--bad)}
+#d p{margin:0}
+.mat{margin-top:12px;font-size:15px}
+.mat b{margin-right:4px}
+.mat span{display:inline-block;margin:2px 4px 2px 0;padding:1px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.meter{margin-top:16px;font-weight:800;font-size:15px}
+.meter[hidden]{display:none}
+.meter i{display:block;height:14px;margin-top:6px;border-radius:999px;background:var(--bg);border:1px solid var(--soft);overflow:hidden}
+.meter i::before{content:"";display:block;height:100%;width:100%;background:var(--acc);transition:width .4s}
+.meter[data-l=az] i::before{width:65%;background:#d98a00}
+.meter[data-l=cokaz] i::before{width:35%;background:var(--low)}
+.meter[data-l=yok] i::before{width:6%;background:var(--bad)}
+.meter small{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;line-height:1.2;margin-top:4px;color:var(--soft);font-size:13px}
 aside{background:var(--card);border-radius:16px;padding:20px}
 aside h2{font-size:24px}
 aside .where{display:inline-block;margin:8px 0 4px;padding:2px 10px;border-radius:999px;background:var(--bg);font-weight:800;font-size:14px}
 aside .book{color:var(--soft);font-size:14px;margin-top:8px}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;margin-top:16px}
 .cnt div{background:var(--bg);border-radius:12px;padding:8px 10px}
-.cnt b{display:block;font-family:Poppins,sans-serif;font-size:24px;line-height:1.1}
+.cnt b{display:block;font-family:Poppins,var(--yazi);font-size:24px;line-height:1.1}
+.cnt b.tx{font-size:18px;line-height:26px}
 .cnt span{font-size:13px;color:var(--soft);font-weight:700}
 .cnt .atp b{color:var(--acc)}
 fieldset{border:0;margin:16px 0 0;padding:0}
 legend{font-weight:800;font-size:15px;margin-bottom:6px}
-fieldset label{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px}
-fieldset input{width:20px;height:20px;accent-color:var(--mito)}
-.warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#fde8e8,#3a1717);font-weight:700;font-size:15px;display:none}
+fieldset label{display:flex;align-items:center;min-height:44px;font-size:15px}
+fieldset input{flex:none;margin:0 10px 0 2px;width:20px;height:20px;accent-color:var(--mito)}
+.warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--badbg);font-weight:700;font-size:15px;display:none}
 .warn.show{display:block}
+.prok{margin:10px 0 0;padding:10px 14px;border-left:5px solid var(--etc);border-radius:8px;background:var(--card);font-weight:700;font-size:16px}
+.prok[hidden]{display:none}
+/* kitapta olmayan ek bilgiler: modelden ayrı duran not kutusu */
+.ek{margin-top:16px;padding:10px 14px;border:2px dashed var(--soft);border-radius:10px;font-size:15px;line-height:1.45;color:var(--soft)}
+.ek b{color:var(--ink)}
+.ek[hidden]{display:none}
+/* terim sözlüğü */
+.term{cursor:pointer;padding:6px 0;border-radius:4px;text-decoration:underline;text-decoration:underline dotted;text-underline-offset:3px}
+.mat .term{display:inline;margin:0;padding:6px 0;border:0;background:none}
+.term:hover{color:var(--acc)}
+.term:focus{outline:2px solid var(--acc);outline-offset:1px}
+#pop{position:absolute;z-index:10;width:320px;max-width:calc(100% - 24px);padding:14px 16px;border-radius:14px;border:2px solid var(--acc);background:var(--bg);color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.3);font-size:16px}
+#pop[hidden]{display:none}
+#pop h3{font-size:19px;padding-right:44px;min-height:30px;line-height:30px}
+#pop p{margin:6px 0 0}
+@media(max-width:600px){#pop{position:fixed;left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto;max-width:none}}
+#pop button{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:24px;line-height:1}
 </style>
 <main class="band wrap" style="padding-top:12px">
   <div class="stage">
@@ -84,28 +144,28 @@ fieldset input{width:20px;height:20px;accent-color:var(--mito)}
 
         <!-- cytoplasm -->
         <rect x="0" y="0" width="1000" height="560" rx="22" fill="var(--cyto)"/>
-        <text x="28" y="44" style="font-size:22px;fill:var(--cytoS)">SİTOPLAZMA</text>
+        <text class="big" x="28" y="44" style="font-size:22px;fill:var(--cytoS)">SİTOPLAZMA</text>
 
         <!-- mitochondrion -->
         <ellipse cx="655" cy="290" rx="330" ry="238" fill="var(--ims)" stroke="var(--mito)" stroke-width="10"/>
         <path d="M360 290 C360 150 470 78 620 76 C660 76 700 79 720 82 L720 160 C720 178 750 178 750 160 L750 88 C772 94 790 99 800 104 L800 300 C800 318 832 318 832 300 L832 125 C900 175 950 230 950 290 C950 350 900 405 832 455 L832 330 C832 312 800 312 800 330 L800 476 C790 481 772 487 750 492 L750 420 C750 402 720 402 720 420 L720 500 C690 504 655 506 620 506 C470 504 360 430 360 290Z" fill="var(--mat)" stroke="var(--mito)" stroke-width="5"/>
-        <text x="655" y="40" text-anchor="middle" style="font-size:22px;fill:var(--mito)">MİTOKONDRİ</text>
-        <text x="420" y="160" style="font-size:16px;fill:var(--soft)">matriks</text>
-        <text x="935" y="545" text-anchor="end" style="font-size:16px;fill:var(--soft)">krista (iç zar kıvrımı)</text>
+        <text class="big" x="655" y="40" text-anchor="middle" style="font-size:22px;fill:var(--mito)">MİTOKONDRİ</text>
+        <text class="mid" x="420" y="160" style="font-size:16px;fill:var(--soft)">matriks</text>
+        <text class="mid" x="935" y="545" text-anchor="end" style="font-size:16px;fill:var(--soft)">krista (iç zar kıvrımı)</text>
         <path d="M830 520 L820 470" stroke="var(--soft)" stroke-width="2"/>
 
         <!-- 1 glycolysis -->
         <g class="st" id="s1">
           <polygon points="70,255 98,240 126,255 126,285 98,300 70,285" fill="#ffd54d" stroke="#b78900" stroke-width="3"/>
-          <text x="98" y="276" text-anchor="middle" style="font-size:14px;fill:#3b2a00">6C</text>
-          <text x="98" y="328" text-anchor="middle" style="font-size:16px">Glikoz</text>
+          <text class="mid" x="98" y="276" text-anchor="middle" style="font-size:14px;fill:#3b2a00">6C</text>
+          <text class="mid" x="98" y="328" text-anchor="middle" style="font-size:16px">Glikoz</text>
           <use href="#p1" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
           <use href="#p1b" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
           <g fill="#7e57c2"><circle cx="240" cy="210" r="9"/><circle cx="258" cy="222" r="9"/><circle cx="240" cy="234" r="9"/><circle cx="240" cy="326" r="9"/><circle cx="258" cy="338" r="9"/><circle cx="240" cy="350" r="9"/></g>
           <text x="250" y="384" text-anchor="middle" style="font-size:16px">2 piruvat (3C)</text>
-          <text x="160" y="176" text-anchor="middle" style="font-size:18px">1. Glikoliz</text>
-          <text x="160" y="440" text-anchor="middle" style="font-size:15px;fill:var(--acc)">net 2 ATP</text>
-          <text x="160" y="462" text-anchor="middle" style="font-size:15px;fill:var(--nadh)">2 NADH</text>
+          <text class="big" x="160" y="176" text-anchor="middle" style="font-size:18px">1. Glikoliz</text>
+          <text class="out" x="160" y="440" text-anchor="middle" style="font-size:15px;fill:var(--acc)">net 2 ATP</text>
+          <text class="out" x="160" y="462" text-anchor="middle" style="font-size:15px;fill:var(--nadh)">2 NADH</text>
           <g class="dots"><circle r="6" fill="#ffd54d"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle><circle r="6" fill="#ffd54d"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1b"/></animateMotion></circle></g>
         </g>
 
@@ -113,11 +173,11 @@ fieldset input{width:20px;height:20px;accent-color:var(--mito)}
         <g class="st" id="s2">
           <use href="#p2" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
           <circle cx="437" cy="280" r="30" fill="#fff4e6" stroke="var(--mito)" stroke-width="3"/>
-          <text x="437" y="276" text-anchor="middle" style="font-size:13px;fill:#5a2a12">Asetil</text>
-          <text x="437" y="292" text-anchor="middle" style="font-size:13px;fill:#5a2a12">CoA</text>
-          <text x="437" y="232" text-anchor="middle" style="font-size:16px">2. Oksidasyon</text>
-          <text x="437" y="336" text-anchor="middle" style="font-size:14px">2 CO₂ ↑</text>
-          <text x="437" y="356" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">2 NADH</text>
+          <text class="mid coa" x="437" y="276" text-anchor="middle" style="font-size:13px;fill:#5a2a12">Asetil</text>
+          <text class="mid coa" x="437" y="292" text-anchor="middle" style="font-size:13px;fill:#5a2a12">CoA</text>
+          <text class="big" x="437" y="232" text-anchor="middle" style="font-size:16px">2. Oksidasyon</text>
+          <text class="out" x="437" y="336" text-anchor="middle" style="font-size:14px">2 CO₂ ↑</text>
+          <text class="out" x="437" y="356" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">2 NADH</text>
           <g class="dots"><circle r="6" fill="#7e57c2"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle></g>
         </g>
 
@@ -125,11 +185,11 @@ fieldset input{width:20px;height:20px;accent-color:var(--mito)}
         <g class="st" id="s3">
           <use href="#p3" fill="none" stroke="var(--soft)" stroke-width="4" marker-end="url(#ah)"/>
           <circle id="kc" cx="620" cy="285" r="78" fill="none" stroke="#e08a2c" stroke-width="10" stroke-dasharray="40 14"/>
-          <text x="620" y="280" text-anchor="middle" style="font-size:18px">3. Krebs</text>
+          <text class="big" x="620" y="280" text-anchor="middle" style="font-size:18px">3. Krebs</text>
           <text x="620" y="302" text-anchor="middle" style="font-size:15px">döngüsü</text>
           <text x="620" y="190" text-anchor="middle" style="font-size:14px">6C → 5C → 4C</text>
-          <text x="620" y="392" text-anchor="middle" style="font-size:14px">4 CO₂ ↑ · <tspan style="fill:var(--acc)">2 ATP</tspan></text>
-          <text x="620" y="412" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">6 NADH · 2 FADH₂</text>
+          <text class="out" x="620" y="392" text-anchor="middle" style="font-size:14px">4 CO₂ ↑ · <tspan style="fill:var(--acc)">2 ATP</tspan></text>
+          <text class="out" x="620" y="412" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">6 NADH · 2 FADH₂</text>
           <g class="dots"><circle r="7" fill="#e08a2c"><animateMotion dur="3s" repeatCount="indefinite" path="M620 207 a78 78 0 1 1 -0.1 0"/></circle></g>
         </g>
 
@@ -138,31 +198,39 @@ fieldset input{width:20px;height:20px;accent-color:var(--mito)}
           <path d="M470 300 C520 470 760 470 812 340" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ahp)"/>
           <path d="M700 235 C740 180 780 170 808 170" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ahp)"/>
           <path d="M160 470 C230 540 420 545 520 470" fill="none" stroke="var(--nadh)" stroke-width="3" stroke-dasharray="7 7"/>
-          <text x="330" y="552" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">NADH ve FADH₂ elektronları ETS'ye taşır</text>
-          <g fill="var(--etc)"><rect x="802" y="140" width="28" height="34" rx="9"/><rect x="802" y="196" width="28" height="34" rx="9"/><rect x="802" y="252" width="28" height="34" rx="9"/></g>
-          <text x="880" y="176" style="font-size:18px">4. ETS</text>
+          <text class="out" x="330" y="552" text-anchor="middle" style="font-size:14px;fill:var(--nadh)">NADH ve FADH₂ elektronları ETS'ye taşır</text>
+          <g fill="var(--etc)"><rect class="etc" x="802" y="140" width="28" height="34" rx="9"/><rect class="etc" x="802" y="196" width="28" height="34" rx="9"/><rect class="etc" x="802" y="252" width="28" height="34" rx="9"/></g>
+          <text class="big" x="880" y="176" style="font-size:18px">4. ETS</text>
           <text x="880" y="198" style="font-size:13px;fill:var(--soft)">taşıyıcılar</text>
-          <circle cx="868" cy="408" r="22" fill="#4fa3e0"/><text x="868" y="414" text-anchor="middle" id="acc" style="font-size:15px;fill:#fff">O₂</text>
-          <text x="868" y="458" text-anchor="middle" id="prod" style="font-size:15px">→ H₂O</text>
+          <circle cx="868" cy="408" r="22" fill="#4fa3e0"/><text class="mid" x="868" y="414" text-anchor="middle" id="acc" style="font-size:15px;fill:#fff">O₂</text>
+          <text class="mid" x="868" y="458" text-anchor="middle" id="prod" style="font-size:15px">→ H₂O</text>
           <text x="890" y="300" style="font-size:15px;fill:var(--acc)" id="etsAtp">çok ATP</text>
-          <g class="dots eflow"><circle r="6" fill="var(--etc)"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle><circle r="6" fill="var(--etc)"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle></g>
+          <g class="dots"><circle r="6" fill="var(--etc)"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle><circle r="6" fill="var(--etc)"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle></g>
         </g>
+
+        <!-- senaryo işaretleri (JS doldurur) -->
+        <g id="bad"></g>
       </svg>
 
+      <p class="prok" id="prok" hidden>Not: Bakteri ve arkelerde mitokondri yoktur; ETS hücre zarının iç yüzeyindedir.</p>
       <ol class="steps" id="steps"></ol>
       <div class="nav">
         <button id="prev" type="button">← Önceki</button>
         <button id="next" type="button">Sonraki →</button>
         <button id="play" type="button">▶ Oynat</button>
+        <button id="zoom" type="button">Tüm şema</button>
+        <button id="reset" type="button" hidden>↺ Normale döndür</button>
       </div>
     </div>
 
     <aside aria-live="polite">
       <h2 id="t"></h2>
       <div class="where" id="w"></div>
-      <p id="d" style="margin:8px 0 0"></p>
+      <div id="d" style="margin:8px 0 0"></div>
       <div class="book" id="b"></div>
+      <div class="meter" id="meter" hidden><span id="mt"></span><i></i><small><span>neredeyse hiç</span><span>çok az</span><span>az</span><span>normal</span></small></div>
       <div class="cnt" id="c"></div>
+      <div class="ek" id="ek" hidden></div>
       <fieldset>
         <legend>ETS'de son elektron alıcısı</legend>
         <label><input type="radio" name="acc" id="accO2" value="o2" checked> <span>O₂ (oksijenli solunum)</span></label>
@@ -171,18 +239,84 @@ fieldset input{width:20px;height:20px;accent-color:var(--mito)}
       </fieldset>
       <div class="warn" id="warn"></div>
     </aside>
+
+    <section class="sc">
+      <h2>Bir şey bozulursa ne olur?</h2>
+      <p>Bir sorun seç, şemada neyin durduğunu ve neyin biriktiğini izle.</p>
+      <div class="cards" id="cards"></div>
+    </section>
   </div>
 </main>
 
 <style>
+#kars{border-top:1px solid var(--line)}
+#kars h2{font-size:28px;font-size:clamp(24px,3vw,32px)}
+#kars>p{margin:6px 0 0;color:var(--soft)}
+#kars table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 8px;margin-top:8px}
+#kars th,#kars td{padding:12px 16px;text-align:left;vertical-align:top}
+#kars thead td,#kars tbody th{width:20%}
+#kars thead th{font-size:19px;font-weight:800;border-bottom:5px solid #4fa3e0}
+#kars thead th:last-child{border-color:var(--etc)}
+#kars tbody th{font-size:15px;color:var(--soft);font-weight:800}
+#kars tbody td{background:var(--card);border-left:8px solid var(--bg)}
+#kars td b{display:block;font-size:19px}
+#kars .meter{margin:0}
+#kars button{width:100%;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800}
+@media(max-width:700px){
+#kars table,#kars thead,#kars tbody{display:block}
+#kars tr{display:flex;flex-wrap:wrap}
+#kars thead td,#kars tbody tr:last-child th{display:none}
+#kars thead th,#kars tbody td{width:50%;padding:10px;word-wrap:break-word}
+#kars thead th{font-size:17px}
+#kars tbody th{width:100%;padding:14px 10px 4px}
+#kars tbody td{font-size:15px;border-left:0}
+#kars tbody td:last-child{border-left:8px solid var(--bg)}
+#kars tbody tr:last-child{margin-top:8px}
+#kars td b{font-size:17px}
+}
+</style>
+<section id="kars" class="band wrap">
+  <h2>Oksijenli ve oksijensiz solunum</h2>
+  <p>İkisinde de ETS çalışır. Asıl fark, elektronları en sonda neyin aldığıdır.</p>
+  <table>
+    <thead><tr><td></td><th scope="col">Oksijenli solunum</th><th scope="col">Oksijensiz solunum</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Son elektron alıcısı</th><td><b>O₂</b>Oksijen</td><td><b>O₂ değil</b>NO₃⁻, SO₄²⁻, CO₂ veya Fe³⁺ gibi inorganik maddeler</td></tr>
+      <tr><th scope="row">ETS var mı?</th><td><b>Var</b></td><td><b>Var</b>Fermantasyondan farkı budur.</td></tr>
+      <tr><th scope="row">ETS nerede?</th><td><b>Mitokondri kristaları</b>Ökaryotlarda</td><td><b>Hücre zarı</b>Bakteri ve arkelerde zarın iç yüzeyindedir.</td></tr>
+      <tr><th scope="row">ATP miktarı</th><td><b>Daha çok</b>Büyük kısmı ETS'de üretilir.<div class="meter" data-l="normal"><i></i></div></td><td><b>Daha az</b>Oksijenli solunumdan az ATP üretilir.<div class="meter" data-l="az"><i></i></div></td></tr>
+      <tr><th scope="row">Nerede görülür?</th><td><b>Tüm ökaryotlar</b>ve bazı prokaryotlar</td><td><b>Bazı bakteri ve arkeler</b>Bataklık, dip çamuru, derin toprak ve bağırsak gibi oksijeni az ortamlarda yaşarlar.</td></tr>
+      <tr><th scope="row">Şema</th><td><button type="button" data-acc="o2">Şemada göster</button></td><td><button type="button" data-acc="no3">Şemada göster</button></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<style>
+#sozluk{border-top:1px solid var(--line)}
+#sozluk h2{font-size:28px;font-size:clamp(24px,3vw,32px)}
+#sozluk p{margin:6px 0 0;color:var(--soft)}
+#terimler{display:flex;flex-wrap:wrap;margin:4px -8px 0 0}
+#terimler button{min-height:44px;margin:8px 8px 0 0;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+</style>
+<section id="sozluk" class="band wrap">
+  <h2>Terim sözlüğü</h2>
+  <p>Bir terime tıkla. Yukarıdaki metinlerde noktalı altı çizili terimlere de tıklayabilirsin.</p>
+  <div id="terimler"></div>
+</section>
+<div id="pop" role="dialog" aria-labelledby="popT" aria-describedby="popD" hidden>
+  <h3 id="popT"></h3><p id="popD"></p>
+  <button type="button" aria-label="Kapat">×</button>
+</div>
+
+<style>
 #quiz{border-top:1px solid var(--line)}
-#quiz h2{font-size:clamp(24px,3vw,32px)}
-.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+#quiz h2{font-size:28px;font-size:clamp(24px,3vw,32px)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));grid-gap:16px;margin-top:16px}
 .q{background:var(--card);border-radius:16px;padding:16px}
 .q p{margin:0 0 10px;font-weight:800}
 .q button{display:block;width:100%;text-align:left;min-height:44px;margin-top:8px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
-.q button.ok{border-color:var(--acc);background:light-dark(#e3f6ea,#123322)}
-.q button.no{border-color:#d33;background:light-dark(#fde8e8,#3a1717)}
+.q button.ok{border-color:var(--acc);background:var(--okbg)}
+.q button.no{border-color:#d33;background:var(--badbg)}
 .q .fb{margin-top:8px;font-size:15px;color:var(--soft);min-height:1.5em}
 #score{font-weight:800;margin-top:12px}
 </style>
@@ -191,6 +325,72 @@ fieldset input{width:20px;height:20px;accent-color:var(--mito)}
   <div class="qs" id="qs"></div>
   <div id="score"></div>
 </section>
+
+<style>
+/* sunum modu */
+#secim{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;overflow:auto;padding:16px;background:rgba(0,0,0,.6)}
+#secim[hidden],#sunUst,#sunAlt{display:none}
+#secim>div{max-width:560px;margin:4vh auto;padding:24px;border-radius:16px;background:var(--bg)}
+#secim h2{font-size:26px}
+#secim p{margin:8px 0;color:var(--soft)}
+#secim label{display:flex;align-items:center;min-height:48px;font-weight:700;cursor:pointer}
+#secim input{flex:none;width:24px;height:24px;margin:0 12px 0 2px;accent-color:#5a3db5}
+#secim button{min-height:52px;margin:12px 8px 0 0;padding:8px 24px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:800}
+#secim #sunBasla{border-color:#5a3db5;background:#5a3db5;color:#fff}
+.sun{overflow:hidden}
+.sun header,.sun .steps,.sun .nav button,.sun .sc,.sun fieldset,.sun #quiz,.sun #sozluk,.sun #kars,.sun.karsta main,.sun #kars tbody tr:last-child,.sun .senaryo .cnt{display:none}
+.sun #sunUst,.sun #sunAlt{display:flex;position:fixed;left:0;right:0;z-index:5;align-items:center;justify-content:space-between;padding:0 20px;background:var(--bg)}
+.sun #sunUst{top:0;height:60px;font-weight:800;color:var(--soft)}
+.sun #sunAlt{bottom:0;height:100px;border-top:1px solid var(--line)}
+#sunCik{min-height:48px;padding:6px 20px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:800}
+#sunAlt button{min-width:240px;min-height:76px;padding:8px 28px;border:0;border-radius:16px;background:#c8452c;color:#fff;font-size:28px;font-weight:800}
+#sunAlt button:disabled{opacity:.3;cursor:default}
+#sunNo{font-size:26px;font-weight:800;white-space:nowrap}
+.sun main,.sun.karsta #kars{display:block;position:fixed;top:60px;right:0;bottom:100px;left:0;max-width:none;margin:0;padding:8px 20px!important;border:0;overflow:auto}
+.sun .nav #zoom:not([hidden]){display:block}
+.sun svg.mini text.mid{display:inline;font-size:20px!important}
+.sun svg.mini text.coa{font-size:17px!important}
+.sun .nav #zoom{font-size:20px}
+.sun #pop{width:460px;font-size:24px}
+.sun #pop h3{font-size:28px}
+@media(min-width:861px){
+.sun .stage{height:100%;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:100%}
+.sun .stage>div{align-self:center}
+.sun .stage>aside{grid-row:1;height:100%;overflow:auto;padding:.9em}
+.sun svg#m{max-height:calc(100vh - 236px)}
+/* yazı boyunu JS (sigdir) belirler, içerikler ona göre büyür */
+.sun aside h2,.sun #kars h2{font-size:1.4em}
+.sun aside .where,.sun aside .book,.sun .meter,.sun .mat,.sun .warn{font-size:.82em}
+.sun .ek{font-size:.72em;margin-top:.7em;padding:.5em .8em;line-height:1.35}
+.sun #d{line-height:1.4}
+.sun #d h3{font-size:.95em;margin-top:.5em}
+.sun .meter i{height:.9em}
+.sun .meter small,.sun .cnt span{font-size:.75em}
+.sun .cnt b,.sun .cnt b.tx{font-size:1.3em;line-height:1.2}
+.sun .mat{margin-top:.5em}
+.sun #kars table{font-size:1em;border-spacing:0 6px;margin:0}
+.sun #kars th,.sun #kars td{padding:.4em .7em;line-height:1.3}
+.sun #kars tbody th{font-size:.85em}
+.sun #kars thead th,.sun #kars td b{font-size:1.1em}
+}
+@media(max-width:860px){
+.sun aside{font-size:19px}
+.sun #sunAlt{height:84px;padding:0 10px}
+.sun main,.sun.karsta #kars{bottom:84px;padding:8px 12px!important}
+#sunAlt button{min-width:118px;min-height:64px;padding:6px 14px;font-size:22px}
+#sunNo{font-size:20px}
+.sun #pop{font-size:18px}
+}
+@media(max-width:600px){.sun #pop{width:auto;bottom:92px}}
+</style>
+<div id="secim" role="dialog" aria-modal="true" aria-labelledby="secimB" hidden><div>
+  <h2 id="secimB">Sunum modu</h2>
+  <p>6 adım ve karşılaştırma her zaman gösterilir. Hangi senaryolar da gösterilsin?</p>
+  <div id="secimL"></div>
+  <button type="button" id="sunBasla"></button><button type="button" id="sunVazgec">Vazgeç</button>
+</div></div>
+<div id="sunUst"><span>KAĞAN DURAK · 10-D</span><button type="button" id="sunCik" aria-label="Sunumdan çık">✕ Çık</button></div>
+<div id="sunAlt"><button type="button" id="sunGeri">← Geri</button><span id="sunNo" aria-live="polite"></span><button type="button" id="sunIleri">İleri →</button></div>
 
 <script>
 {
@@ -202,46 +402,279 @@ const S=[
  {n:'4. ETS',t:'Elektron taşıma sistemi',w:'Kristalar (iç zar)',d:'NADH ve FADH₂ elektronlarını zardaki taşıyıcılara bırakır ve boş NAD⁺, FAD olarak geri döner. Elektronlar taşıyıcıdan taşıyıcıya geçerken açığa çıkan enerjiyle ATP\'nin büyük kısmı üretilir, bir kısmı ısı olur. En sonda elektronları oksijen alır, H⁺ ile birleşip su oluşur.',b:'Kitap: s. 61, Görsel 1.27',c:['çok',0,0,6,6]},
  {n:'Sonuç',t:'Sonuç: ATP üretildi',w:'Tüm hücre',d:'Glikoz tamamen parçalandı. Karbonları CO₂ olarak atıldı, soluduğumuz oksijen suya dönüştü. ATP\'nin az bir kısmı glikoliz ve Krebs\'te, büyük kısmı ETS\'de üretildi.',b:'Kitap: s. 62, Kontrol Noktası',c:['çok',0,0,6,6]}
 ];
+/* NO₃⁻ seçiliyken ETS (4) ve Sonuç (5) adımlarında bu metinler kullanılır */
+const NO3={
+ 4:{t:'Elektron taşıma sistemi',w:'Hücre zarı (bakteri ve arkeler)',d:'NADH ve FADH₂ elektronlarını ETS\'deki taşıyıcılara bırakır. Elektronlar taşıyıcıdan taşıyıcıya geçerken açığa çıkan enerjiyle ATP üretilir. En sonda elektronları oksijen değil, nitrat (NO₃⁻) alır. Oksijenli solunumdan daha az ATP üretilir.',b:'Kitap: s. 61, Oksijensiz Solunum',c:['az',0,0,null,null]},
+ 5:{t:'Sonuç: daha az ATP üretildi',w:'Bazı bakteri ve arkeler',d:'Elektronlar ETS\'den geçti ve sonunda nitrata (NO₃⁻) aktarıldı. ATP üretildi, ama oksijenli solunumdan daha az.',b:'Kitap: s. 61, Oksijensiz Solunum',c:['az',0,0,null,null]}
+};
+/* Senaryolar. st: evre durumları (1 sürüyor, 2 yavaş, 0 durdu, null bilgi yok). src: sorunun başladığı evreler.
+   c: sayaçlar (null ise gösterilmez). pile: şemada biriken maddeler. x: çarpı işaretinin yeri. z: telefondaki yakınlaştırma. */
+const SC=[
+ {n:'Oksijen yok',st:[1,0,0,0],src:[4],atp:'cokaz',c:[2,2,0,0,0],pile:['nadh'],x:[868,408],z:4,up:['NADH'],down:['NAD⁺','O₂'],
+  a:'ETS\'nin sonunda elektronları alacak madde kalmaz. Zincir tıkanır.',
+  y:'NADH elektronlarını boşaltamaz, NAD⁺ tükenir. Bu yüzden piruvatın oksidasyonu ve Krebs döngüsü de durur.',
+  r:'ATP üretimi büyük ölçüde durur. Hücreye yalnızca glikolizin az ATP\'si kalır.',k:'Glikolizin sürmesi için gereken NAD⁺ fermantasyonla yenilenir.',ek:['Örnek','Boğulma veya uzun süre nefes tutma gibi durumlarda hücrelere yeterli oksijen gitmez.']},
+ {n:'ETS\'de bir taşıyıcı bozuk',st:[1,0,0,0],src:[4],atp:'cokaz',c:[2,2,0,0,0],pile:['nadh'],x:[816,213],z:4,up:['NADH'],down:['NAD⁺'],
+  a:'Elektronlar bozuk taşıyıcıda takılır, ondan sonraki taşıyıcılara geçemez.',
+  y:'Elektronlar zincirin sonundaki oksijene ulaşamaz. Sonuç oksijensizliğe benzer.',
+  r:'Ortamda oksijen olsa bile su oluşmaz ve ATP üretimi düşer.'},
+ {n:'NAD⁺ yetersiz',st:[2,2,2,2],src:[1,2,3],atp:'az',c:['az','az','az','az',null],pile:['glu','pir'],z:1,up:['glikoz','piruvat'],down:['NAD⁺','NADH','FADH₂','CO₂','ATP'],
+  a:'Elektronları taşıyacak “boş kamyonet” kalmaz. Glikoliz, oksidasyon ve Krebs yavaşlar.',
+  y:'Yakıt vardır ama elektronları taşıyacak NAD⁺ yoktur. FAD sadece Krebs\'te kullanılır; Krebs yavaşladığı için FADH₂ de azalır.',
+  r:'ETS\'ye az elektron gider ve ATP azalır. İşlenemeyen glikoz ve piruvat birikir.',k:'Ek bilgi: NAD⁺, B3 vitamininden yapılır.'},
+ {n:'Krebs\'te 4C\'lu molekül oluşamıyor',st:[1,null,0,2],src:[3],atp:'az',c:['az','az','az','az',null],pile:['coa'],x:[552,247],z:3,up:['Asetil-CoA'],down:['4C\'lu molekül','CO₂','NADH','FADH₂','ATP'],
+  a:'Krebs döngüsü durur, Asetil-CoA birikir. Glikoliz devam eder.',
+  y:'Yeni gelen Asetil-CoA, birleşecek 4C\'lu molekül bulamaz.',
+  r:'CO₂, NADH ve FADH₂ üretimi düşer. ETS\'ye az elektron gider ve ATP azalır.'},
+ {n:'Piruvat mitokondriye giremiyor',st:[1,0,0,0],src:[2],atp:'cokaz',c:[2,2,0,0,0],pile:['pir'],x:[334,245],z:5,up:['piruvat'],down:[],
+  a:'Piruvat sitoplazmada kalır ve orada birikir.',
+  y:'Oksidasyon, Krebs ve ETS mitokondridedir. Piruvat giremeyince bu evreler beslenemez.',
+  r:'Yalnızca glikolizin net 2 ATP\'si kalır.'},
+ {n:'Kristalar az veya hasarlı',st:[1,2,2,2],src:[4],atp:'az',c:['az','birikir','birikir',null,null],pile:['nadh','fadh'],lost:[0,2],z:4,up:['NADH','FADH₂'],down:['NAD⁺','FAD','ATP'],
+  a:'ETS taşıyıcılarının bulunduğu yüzey azalır.',
+  y:'NADH ve FADH₂ yeterince boşalamaz; NAD⁺ ve FAD azalır. Bu yüzden başta çalışan oksidasyon ve Krebs de yavaşlar.',
+  r:'ATP üretimi düşer. Glikoliz etkilenmez.'},
+ {n:'Sıcaklık çok yüksek veya çok düşük',st:[2,2,2,2],src:[1,2,3,4],atp:'az',c:['az',null,null,null,null],pile:[],z:0,up:['belirli bir madde birikmez'],down:['ATP'],
+  a:'Bütün evreler birlikte yavaşlar.',
+  y:'Olaylar enzimlerle yürür. Sıcaklık uygun olmayınca enzimler iyi çalışamaz.',
+  r:'ATP azalır.',ek:['Ek bilgi (11. sınıf)','Tiroit hormonu hücrelerde metabolizma hızını ayarlar. Fazlasında solunum hızlanır, daha çok ısı açığa çıkar; azlığında yavaşlar.']},
+ {n:'Glikoz yok',st:[0,0,0,0],src:[1],atp:'yok',c:[0,0,0,0,0],pile:[],x:[98,270],z:1,up:[],down:['glikoz'],
+  a:'Glikoliz başlayamaz.',
+  y:'Zincirin ilk yakıtı glikozdur. Glikoz olmayınca hiçbir basamağa yakıt gitmez.',
+  r:'Bütün evreler durur.',k:'Not: Hücreler yağ ve proteinleri de solunumda kullanabilir. Bu konu 1.8\'de (s. 63) işleniyor.',ek:['Ek bilgi (11. sınıf)','İnsülin hormonu glikozun hücreye girmesini sağlar. İnsülin yetersizse (diyabet) kanda glikoz bol olsa bile hücreye giremez; hücre için durum bu senaryoya benzer.']}
+];
+const ATP={normal:'normal',az:'az',cokaz:'çok az (yalnızca glikolizin net 2 ATP\'si)',yok:'neredeyse hiç'};
+const TAG=[[160,146],[437,202],[620,164],[890,142]],BOX=[[24,124,296,350],[368,184,138,182],[522,146,194,276],[778,122,176,346]];
+const PILE={nadh:[625,440,'var(--nadh)','NADH birikti'],fadh:[625,440,'#e08a2c','FADH₂ birikti'],pir:[250,386,'#7e57c2','piruvat birikti',250,282],glu:[98,376,'#ffd54d','glikoz birikti',98,350],coa:[437,404,'#c8452c','Asetil-CoA birikti']};
+/* telefonda viewBox: 0 tüm şema, 1-4 evreler, 5 piruvatın girişi */
+const VB=['0 0 1000 560','0 120 400 370','250 110 400 370','425 120 400 370','550 110 450 416','180 110 400 370'];
+/* sunumda kullanılan daha geniş yakınlaştırmalar (aynı sıra) */
+const VS=['0 0 1000 560','0 110 560 380','180 100 560 380','340 110 560 380','440 100 560 400','100 100 560 380'];
 const L=['ATP','NADH','FADH₂','CO₂','H₂O'];
-const svg=document.getElementById('m'),stepsEl=document.getElementById('steps'),warn=document.getElementById('warn');
-let i=0,timer=null,acc='o2';
+const svg=document.getElementById('m'),stepsEl=document.getElementById('steps'),warn=document.getElementById('warn'),bad=document.getElementById('bad'),cards=document.getElementById('cards'),zoom=document.getElementById('zoom'),reset=document.getElementById('reset'),meter=document.getElementById('meter');
+const phone=matchMedia('(max-width:600px)'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let i=0,timer=null,acc='o2',scen=null,whole=false,sunum=null,slayt=0;
+cards.innerHTML=SC.map((s,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${k+1}. ${s.n}</button>`).join('');
+svg.querySelectorAll('animateMotion').forEach(a=>a.dataset.dur=parseFloat(a.getAttribute('dur')));
+function tag(x,y,txt,col,k){const w=txt.length*8.6+20;return `<g class="tag" transform="translate(${x} ${y}) scale(${k})"><rect x="${-w/2}" y="-13" width="${w}" height="26" rx="13" fill="${col}"/><text class="tagt" y="5">${txt}</text></g>`}
+function view(){
+  const z=scen===null?(i>4?0:i):SC[scen].z,small=phone.matches,buyuk=small||!!sunum,full=!z||whole;
+  svg.setAttribute('viewBox',buyuk&&!full?(small?VB:VS)[z]:VB[0]);
+  svg.classList.toggle('mini',buyuk&&full);
+  zoom.hidden=!z;zoom.textContent=whole?'Evreye yakınlaş':'Tüm şema';
+  marks(buyuk&&full?1.6:1);
+}
+function marks(k){
+  if(scen===null){bad.innerHTML='';return}
+  const s=SC[scen],up=k>1?14:0;let h='';
+  s.src.forEach(n=>{const b=BOX[n-1];h+=`<rect class="src" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="18"/>`});
+  s.pile.forEach((p,j)=>{const q=PILE[p],cx=q[4]||q[0],cy=q[5]||q[1]-2,n=p==='pir'||p==='glu'?9:12;
+    h+='<g class="pile">';
+    for(let m=0;m<n;m++){const row=m%3,col=Math.floor(m/3),two=s.pile.length>1&&q[0]===625;
+      h+=`<circle cx="${cx+(col-(n/3-1)/2)*15+(two?(j?34:-34):0)}" cy="${cy+(row-1)*14-(q[4]?0:8)}" r="7" fill="${q[2]}" style="animation-delay:${m*.08}s"/>`}
+    h+='</g>'});
+  const lab=s.pile.join()==='nadh,fadh'?[[625,k>1?474:466,'NADH ve FADH₂ birikti']]:s.pile.map(p=>{const q=PILE[p];return[k>1&&p==='glu'?118:q[0],(k>1?(p==='pir'?34:q[4]?0:8):0)+(p==='nadh'?466:q[1]+(q[4]?24:26)),q[3]]});
+  lab.forEach(q=>h+=tag(q[0],q[1],q[2],'#37474f',k));
+  if(s.x)h+=`<path class="x" d="M${s.x[0]-16} ${s.x[1]-16}l32 32m0 -32l-32 32"/>`;
+  s.st.forEach((v,n)=>{if(v!==null)h+=tag(TAG[n][0],TAG[n][1]-up,['DURDU','SÜRÜYOR','YAVAŞ'][v],['#c62828','#0a7a3d','#8a5a00'][v],k)});
+  bad.innerHTML=h;
+}
+/* Terim sözlüğü. Tanımlar CLAUDE.md'deki konu bilgisinden. */
+const T={
+ 'ATP':'Hücrenin kullanabildiği enerji. Hücresel solunumda besinler parçalanarak elde edilir. Büyük kısmı ETS\'de üretilir.',
+ 'NADH':'Elektron taşıyıcı. NAD⁺ elektron alınca oluşur ve elektronlarını ETS\'ye bırakır. 1 glikozdan toplam 10 NADH oluşur.',
+ 'NAD⁺':'NADH\'nin boş hâli. Elektronları taşıyacak “boş kamyonet” gibidir; elektron alınca NADH olur. B3 vitamininden yapılır.',
+ 'FADH₂':'Krebs döngüsünde oluşan elektron taşıyıcı. Elektronlarını ETS\'ye bırakır. 1 glikozdan 2 FADH₂ oluşur.',
+ 'FAD':'FADH₂\'nin boş hâli. Krebs döngüsünde 2 elektron ve 2 H⁺ alarak FADH₂ olur.',
+ 'Asetil-CoA':'Piruvattan 1 CO₂ ayrılınca oluşan 2 karbonlu molekül. Krebs döngüsüne girer.',
+ 'piruvat':'Glikolizde glikozdan oluşan 3 karbonlu molekül. 1 glikozdan 2 piruvat oluşur.',
+ 'matriks':'Mitokondrinin iç sıvısı. Krebs döngüsü burada gerçekleşir.',
+ 'krista':'Mitokondrinin iç zarının kıvrımları. ETS\'nin taşıyıcıları burada bulunur.',
+ 'ETS':'Elektron taşıma sistemi. Elektronlar taşıyıcıdan taşıyıcıya geçerken açığa çıkan enerjiyle ATP üretilir.',
+ 'son elektron alıcısı':'ETS\'nin sonunda elektronları alan madde. Oksijenli solunumda O₂\'dir; oksijensiz solunumda NO₃⁻ gibi inorganik bir maddedir.'
+};
+const KEYS=Object.keys(T),pop=document.getElementById('pop'),kars=document.getElementById('kars');
+let popFrom=null;
+/* Bir kutudaki metinde her terimin ilk geçtiği yeri tıklanabilir yapar. Baştaki grup, kelime ortasından başlamayı önler. */
+function markTerms(root){
+  const seen={},nodes=[],tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null,false);
+  while(tw.nextNode())nodes.push(tw.currentNode);
+  nodes.forEach(n=>{
+    if(n.parentNode.closest('button,.term'))return;
+    const re=/(^|[^A-Za-zÇĞİÖŞÜçğıöşü₀-₉])([Ss]on elektron alıcısı|Asetil-CoA|NADH|NAD⁺|FADH₂|FAD|ATP|ETS|[Mm]atriks|[Kk]rista|[Pp]iruvat)([a-zçğıöşü]*)/g;
+    const txt=n.nodeValue,f=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(txt))){
+      const key=KEYS.indexOf(m[2])>=0?m[2]:m[2].charAt(0).toLowerCase()+m[2].slice(1);
+      if(seen[key])continue;
+      seen[key]=1;
+      const at=m.index+m[1].length,e=document.createElement('span');
+      e.className='term';e.dataset.term=key;e.tabIndex=0;e.setAttribute('role','button');e.textContent=m[2]+m[3];
+      f.appendChild(document.createTextNode(txt.slice(last,at)));f.appendChild(e);last=re.lastIndex;
+    }
+    if(last){f.appendChild(document.createTextNode(txt.slice(last)));n.parentNode.replaceChild(f,n)}
+  });
+}
+function closePop(back){if(pop.hidden)return;pop.hidden=true;if(back&&popFrom&&document.contains(popFrom))popFrom.focus();popFrom=null}
+function openPop(el){
+  stop();popFrom=el;
+  const k=el.dataset.term;
+  document.getElementById('popT').textContent=k.charAt(0).toLocaleUpperCase('tr')+k.slice(1);
+  document.getElementById('popD').textContent=T[k];
+  pop.hidden=false;
+  if(phone.matches){
+    /* kutu altta sabit durur; terim (listede bütün liste) kutunun üstünde kalacak kadar kaydırılır */
+    const alt=(el.closest('#terimler')||el).getBoundingClientRect().bottom-(pop.getBoundingClientRect().top-12);
+    if(alt>0){if(sunum)(document.body.classList.contains('karsta')?kars:document.querySelector('main')).scrollTop+=alt;else window.scrollBy(0,alt)}
+    return;
+  }
+  const r=el.getBoundingClientRect(),W=document.documentElement.clientWidth,H=window.innerHeight,w=pop.offsetWidth,h=pop.offsetHeight;
+  const y=r.bottom+8+h<=H||r.top-8-h<0?r.bottom+8:r.top-8-h;
+  pop.style.left=Math.max(12,Math.min(W-w-12,r.left))+window.pageXOffset+'px';
+  pop.style.top=y+window.pageYOffset+'px';
+}
+document.getElementById('terimler').innerHTML=KEYS.map(k=>`<button type="button" data-term="${k}">${k}</button>`).join('');
+markTerms(document.getElementById('kars'));
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-term]');
+  if(el){if(el===popFrom)closePop(true);else openPop(el)}
+  else if(!pop.contains(e.target)||e.target.closest('button'))closePop(pop.contains(e.target));
+});
+window.addEventListener('resize',()=>closePop());
+function level(l){meter.hidden=!l;if(l){meter.dataset.l=l;document.getElementById('mt').textContent='ATP üretimi: '+ATP[l]}}
+function setScen(k){
+  stop();scen=k;whole=false;acc=k===0?'none':'o2';draw();
+  if(k!==null)toStage();
+}
+function toStage(){
+  if(sunum)return;
+  const st=document.querySelector('.stage');
+  if((phone.matches||st.getBoundingClientRect().top<0))st.scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'});
+}
 stepsEl.innerHTML=S.map((s,k)=>`<li><button type="button" data-k="${k}">${s.n}</button></li>`).join('');
 function draw(){
-  const s=S[i];
+  const bozuk=scen!==null,nitrat=!bozuk&&acc==='no3'&&i>=4;
+  const s=bozuk?Object.assign({},SC[scen],{t:SC[scen].n,w:`Senaryo ${scen+1} / ${SC.length}`,b:''}):nitrat?NO3[i]:S[i];
+  const chips=(t,l)=>l.length?`<div class="mat"><b>${t}:</b> ${l.map(x=>`<span>${x}</span>`).join('')}</div>`:'';
   document.getElementById('t').textContent=s.t;
   document.getElementById('w').textContent=s.w;
-  document.getElementById('d').textContent=s.d;
+  document.getElementById('d').innerHTML=bozuk?`<h3>Ne oldu?</h3><p>${s.a}</p><h3>Neden?</h3><p>${s.y}</p><h3>Sonuç</h3><p>${s.r}</p>${chips('Biriken',s.up)}${chips('Biten / azalan',s.down)}${s.k?`<div class="mat">${s.k}</div>`:''}`:s.d;
   document.getElementById('b').textContent=s.b;
-  let c=s.c.slice(),msg='';
-  if(i>=4&&acc!=='o2'){
-    if(acc==='none'){c=[4,10,2,6,0];msg='Oksijen yok: son taşıyıcı elektronunu verecek kimse bulamaz, zincir tıkanır. ETS durur, ATP üretimi neredeyse biter. NADH boşalamadığı için Krebs de durur.'}
-    else{c=['az',0,0,6,0];msg='Oksijensiz solunum: elektronları O₂ yerine nitrat (NO₃⁻) alır. ETS yine çalışır ama oksijenli solunumdan daha az ATP üretilir, su oluşmaz. Bazı bakteri ve arkelerde görülür. Fermantasyondan farkı: ETS kullanılır.'}
-  }
-  document.getElementById('c').innerHTML=c.map((v,k)=>`<div class="${k?'':'atp'}"><b>${v}</b><span>${L[k]}</span></div>`).join('');
+  const msg=nitrat?'Bu, oksijensiz solunumdur. Fermantasyondan farkı: ETS kullanılır.':'';
+  level(bozuk?s.atp:nitrat?'az':i>=4?'normal':null);
+  document.getElementById('c').innerHTML=s.c.map((v,k)=>v===null?'':`<div class="${k?'':'atp'}"><b${typeof v==='string'?' class="tx"':''}>${v}</b><span>${L[k]}</span></div>`).join('');
+  const ek=document.getElementById('ek');
+  ek.hidden=!s.ek;ek.innerHTML=s.ek?`<b>${s.ek[0]}:</b> ${s.ek[1]}`:'';
+  closePop();markTerms(document.getElementById('d'));
+  document.getElementById('prok').hidden=acc!=='no3';
   warn.textContent=msg;warn.classList.toggle('show',!!msg);
-  svg.classList.toggle('dim',i>0&&i<5);
-  svg.classList.toggle('all',i===5);
-  svg.classList.toggle('halt',acc==='none');
-  svg.querySelectorAll('.st').forEach(g=>g.classList.toggle('on',g.id==='s'+i));
+  svg.classList.toggle('dim',!bozuk&&i>0&&i<5);
+  svg.classList.toggle('all',bozuk||i===5);
+  svg.querySelectorAll('.st').forEach(g=>{
+    const v=bozuk?s.st[g.id[1]-1]:1;
+    g.classList.toggle('on',!bozuk&&g.id==='s'+i);g.classList.toggle('stop',v===0);g.classList.toggle('slow',v===2);
+    g.querySelectorAll('animateMotion').forEach(a=>a.setAttribute('dur',a.dataset.dur*(v===2?3:1)+'s'));
+  });
+  svg.querySelectorAll('.etc').forEach((r,k)=>r.classList.toggle('lost',bozuk&&!!s.lost&&s.lost.includes(k)));
+  const ets=bozuk?s.st[3]:1;
   const a=document.getElementById('acc'),p=document.getElementById('prod'),e=document.getElementById('etsAtp');
   a.textContent=acc==='no3'?'NO₃⁻':'O₂';
-  p.textContent=acc==='o2'?'→ H₂O':acc==='no3'?'su oluşmaz':'✕ zincir durdu';
-  e.textContent=acc==='o2'?'çok ATP':acc==='no3'?'daha az ATP':'ATP yok';
-  stepsEl.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i?'step':'false'));
+  p.textContent=ets===0?'su oluşmaz':acc==='no3'?'':'→ H₂O';
+  e.textContent=ets===0?'ATP yok':ets===2?'az ATP':acc==='no3'?'daha az ATP':'çok ATP';
+  stepsEl.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',!bozuk&&k===i?'step':'false'));
+  cards.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===scen));
+  document.querySelectorAll('input[name=acc]').forEach(r=>r.checked=r.value===acc);
+  reset.hidden=!bozuk;
+  document.querySelector('aside').classList.toggle('senaryo',bozuk);
+  view();
 }
-function go(k){i=Math.max(0,Math.min(S.length-1,k));draw()}
+function go(k){if(acc==='none')acc='o2';scen=null;whole=false;i=Math.max(0,Math.min(S.length-1,k));draw()}
 function stop(){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶ Oynat'}
 stepsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.k)}});
 document.getElementById('prev').addEventListener('click',()=>{stop();go(i-1)});
 document.getElementById('next').addEventListener('click',()=>{stop();go(i+1)});
 document.getElementById('play').addEventListener('click',()=>{
   if(timer){stop();return}
-  if(i===S.length-1)go(0);
+  if(scen!==null||i===S.length-1)go(0);
   document.getElementById('play').textContent='❚❚ Durdur';
   timer=setInterval(()=>{if(i>=S.length-1){stop();return}go(i+1)},4500);
 });
-document.querySelectorAll('input[name=acc]').forEach(r=>r.addEventListener('change',()=>{acc=r.value;if(i<4)go(4);else draw()}));
-document.addEventListener('keydown',e=>{if(e.target.closest('input,button'))return;if(e.key==='ArrowRight'){stop();go(i+1)}if(e.key==='ArrowLeft'){stop();go(i-1)}});
+document.querySelectorAll('input[name=acc]').forEach(r=>r.addEventListener('change',()=>{
+  if(r.value==='none'){setScen(0);return}
+  stop();acc=r.value;go(Math.max(i,4));
+}));
+cards.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScen(+b.dataset.k)});
+reset.addEventListener('click',()=>setScen(null));
+zoom.addEventListener('click',()=>{whole=!whole;view()});
+if(phone.addEventListener)phone.addEventListener('change',view);else phone.addListener(view);
+document.getElementById('kars').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  stop();acc=b.dataset.acc;go(4);toStage();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!pop.hidden)closePop(true);else if(!secim.hidden)secimKapat();else if(sunum)sunumBitir();return}
+  if(!secim.hidden)return;
+  if(sunum){
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();git(slayt+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();git(slayt-1)}
+  }
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('term')){e.preventDefault();openPop(e.target);return}
+  if(sunum||e.target.closest('input'))return;if(e.key==='ArrowRight'){stop();go(i+1)}if(e.key==='ArrowLeft'){stop();go(i-1)}});
+/* --- sunum modu --- */
+const al=id=>document.getElementById(id),secim=al('secim'),kok=document.documentElement;
+/* başlangıçta seçili senaryolar: Oksijen yok, taşıyıcı bozuk, 4C'lu molekül */
+const ILK=[0,1,3];
+al('secimL').innerHTML=SC.map((s,k)=>`<label><input type="checkbox" value="${k}"${ILK.indexOf(k)>=0?' checked':''}><span>${s.n}</span></label>`).join('');
+function secili(){return Array.from(secim.querySelectorAll('input:checked')).map(x=>+x.value)}
+function secimYaz(){al('sunBasla').textContent=`Başlat (${7+secili().length} slayt)`}
+function secimKapat(){secim.hidden=true;al('sunumAc').focus()}
+function tamEkran(){return document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement}
+/* yazıyı, kutuya sığan en büyük boya getirir */
+function sigdir(){
+  if(!sunum)return;
+  const aside=document.querySelector('aside'),el=sunum[slayt]==='k'?kars:aside;
+  aside.style.fontSize=kars.style.fontSize='';
+  if(window.innerWidth<=860)return;
+  for(let f=Math.min(40,Math.floor(window.innerWidth/44));f>=14;f--){el.style.fontSize=f+'px';if(el.scrollHeight<=el.clientHeight)break}
+}
+function git(n){
+  if(n<0||n>=sunum.length)return;
+  slayt=n;const s=sunum[n];
+  document.body.classList.toggle('karsta',s==='k');
+  acc='o2';
+  if(s==='k')closePop();
+  else if(s<6)go(s);
+  else{setScen(s-6);whole=!phone.matches;view()}
+  al('sunNo').textContent=`${n+1} / ${sunum.length}`;
+  al('sunGeri').disabled=n===0;al('sunIleri').disabled=n===sunum.length-1;
+  document.querySelector('main').scrollTop=0;al('kars').scrollTop=0;
+  sigdir();
+}
+function sunumBasla(){
+  stop();closePop();
+  sunum=[0,1,2,3,4,5].concat(secili().map(k=>k+6),'k');
+  secim.hidden=true;document.body.classList.add('sun');
+  const fs=kok.requestFullscreen||kok.webkitRequestFullscreen||kok.mozRequestFullScreen;
+  /* tam ekran açılamazsa sunum sayfayı kaplayarak sürer */
+  if(fs)try{const p=fs.call(kok);if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  git(0);al('sunIleri').focus();
+}
+function sunumBitir(){
+  if(!sunum)return;
+  sunum=null;closePop();document.body.classList.remove('sun','karsta');sigdirSil();
+  if(tamEkran()){const c=document.exitFullscreen||document.webkitExitFullscreen||document.mozCancelFullScreen;if(c)c.call(document)}
+  whole=false;draw();window.scrollTo(0,0);al('sunumAc').focus();
+}
+function sigdirSil(){document.querySelector('aside').style.fontSize=al('kars').style.fontSize=''}
+al('sunumAc').addEventListener('click',()=>{stop();secimYaz();secim.hidden=false;al('sunBasla').focus()});
+secim.addEventListener('change',secimYaz);
+al('sunBasla').addEventListener('click',sunumBasla);
+al('sunVazgec').addEventListener('click',secimKapat);
+al('sunCik').addEventListener('click',sunumBitir);
+al('sunGeri').addEventListener('click',()=>git(slayt-1));
+al('sunIleri').addEventListener('click',()=>git(slayt+1));
+['fullscreenchange','webkitfullscreenchange','mozfullscreenchange'].forEach(o=>document.addEventListener(o,()=>{if(!tamEkran())sunumBitir();else sigdir()}));
+window.addEventListener('resize',sigdir);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sigdir);
 draw();
 
 const Q=[
@@ -250,7 +683,12 @@ const Q=[
  {q:'Oksijenli solunumda son elektron alıcısı hangisidir?',o:['CO₂','NADH','O₂'],a:2,f:'Oksijen elektronları ve H⁺ iyonlarını alır, su oluşur.'},
  {q:'ATP\'nin büyük kısmı hangi evrede üretilir?',o:['Glikoliz','Krebs döngüsü','ETS'],a:2,f:'Glikoliz ve Krebs az ATP yapar; büyük kısım ETS\'de üretilir.'},
  {q:'Oksijensiz solunumu fermantasyondan ayıran özellik nedir?',o:['ETS kullanılır','Glikoliz yoktur','Daha çok ATP üretir'],a:0,f:'Oksijensiz solunumda ETS vardır, elektronları O₂ yerine nitrat ya da sülfat gibi maddeler alır.'},
- {q:'Nefesle verdiğimiz CO₂\'deki karbon nereden gelir?',o:['Soluduğumuz oksijenden','Glikozdan','Sudan'],a:1,f:'Karbonlar glikozdan gelir; oksidasyon ve Krebs\'te CO₂ olarak atılır.'}
+ {q:'Nefesle verdiğimiz CO₂\'deki karbon nereden gelir?',o:['Soluduğumuz oksijenden','Glikozdan','Sudan'],a:1,f:'Karbonlar glikozdan gelir; oksidasyon ve Krebs\'te CO₂ olarak atılır.'},
+ {q:'Oksijen olmasaydı ilk hangi evre tıkanırdı?',o:['Glikoliz','ETS','Krebs döngüsü'],a:1,f:'ETS\'nin sonunda elektronları alacak O₂ kalmaz ve zincir tıkanır. Ardından oksidasyon ve Krebs de durur.'},
+ {q:'Piruvat mitokondriye giremezse nerede birikir?',o:['Matrikste','Kristalarda','Sitoplazmada'],a:2,f:'Piruvat sitoplazmada, glikolizle oluşur. Mitokondriye giremezse orada birikir.'},
+ {q:'Krebs döngüsünde 4C\'lu molekül yeniden oluşmazsa hangi madde birikir?',o:['Asetil-CoA','FADH₂','Glikoz'],a:0,f:'Asetil-CoA birleşecek 4C\'lu molekül bulamaz, döngü durur ve Asetil-CoA birikir.'},
+ {q:'Ortamda oksijen varken ETS\'deki bir taşıyıcı bozulursa ne olur?',o:['Hiçbir şey değişmez','Su oluşmaz, ATP üretimi düşer','Glikoliz durur'],a:1,f:'Elektronlar bozuk taşıyıcıda takılır ve oksijene ulaşamaz. Sonuç oksijensizliğe benzer.'},
+ {q:'Kristalar hasar görürse hangi evre etkilenmez?',o:['ETS','Krebs döngüsü','Glikoliz'],a:2,f:'Glikoliz sitoplazmada olur. Kristalardaki ETS azalınca oksidasyon ve Krebs de yavaşlar.'}
 ];
 const qs=document.getElementById('qs');let right=0,done=0;
 qs.innerHTML=Q.map((x,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${x.q}</p>${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join('')}<div class="fb"></div></div>`).join('');
